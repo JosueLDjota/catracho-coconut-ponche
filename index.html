@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catracho Coconut Ponche — Tienda Culinaria Oficial · UNAH Comayagua</title>
-  <meta name="description" content="Tienda gastronómica oficial de Catracho Coconut Ponche. Reinvención artesanal del ponche caliente hondureño con coco tropical y cacao Atucún de Comayagua. Proyecto académico UNAH.">
-  <meta name="theme-color" content="#0B0706">
+  <title>BerryRush Horchata — Strawberry Horchata</title>
+  <meta name="description" content="BerryRush Horchata: a strawberry-inspired version of traditional rice horchata. Creamy, refreshing and served cold.">
+  <meta name="theme-color" content="#fff6f3">
 
-  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="icon" type="image/png" href="assets/img/berry-logo.png">
 
   <!-- Iconos FontAwesome (vendidos localmente para funcionar sin conexión) -->
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
 
   <!-- Hoja de estilos principal -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Capa visual BerryRush (rediseño): se carga después de styles.css -->
+  <link rel="stylesheet" href="css/berry-theme.css?v=17">
 </head>
 <body>
 
@@ -54,11 +56,11 @@
   <header class="site-header" id="siteHeader">
     <div class="header-shell">
 
-      <a class="brand" href="#menu" data-action="switch-view" data-view="menu" aria-label="Catracho Coconut Ponche — Inicio">
-        <img src="assets/img/logo-160.webp" alt="Logotipo Catracho Ponche" class="brand-logo" width="46" height="46">
+      <a class="brand" href="#menu" data-action="switch-view" data-view="menu" aria-label="BerryRush Horchata — Inicio">
+        <img src="assets/img/berry-logo-160.webp" alt="Logotipo BerryRush Horchata" class="brand-logo" width="46" height="46">
         <span class="brand-copy">
-          <strong>Catracho Ponche</strong>
-          <span data-i18n="brand.tagline">Warmth in a Cup</span>
+          <strong>BerryRush Horchata</strong>
+          <span data-i18n="brand.tagline">Strawberry Horchata</span>
         </span>
       </a>
 
@@ -67,16 +69,16 @@
           <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menú</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="heritage" data-nav-view="heritage">
-          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Historia</span>
+          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Producto</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="craft" data-nav-view="craft">
-          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Proceso</span>
+          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredientes</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="calculator" data-nav-view="calculator">
           <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Eventos</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="team" data-nav-view="team">
-          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Equipo</span>
+          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Nosotros</span>
         </button>
         <button class="nav-link nav-link-account" type="button" data-action="open-account" data-nav-view="account">
           <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">Mi cuenta</span>
@@ -94,6 +96,10 @@
 
         <button class="icon-btn search-toggle" type="button" data-action="toggle-search" aria-label="Buscar productos" data-i18n-aria="nav.search">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+
+        <button class="lang-toggle" id="langToggle" type="button" data-action="toggle-language" aria-label="Cambiar idioma" data-i18n-aria="nav.lang" data-i18n-title="nav.lang">
+          <span id="langBtnLabel">ES</span>
         </button>
 
         <button class="icon-btn" type="button" data-action="open-favorites" aria-label="Favoritos" data-i18n-aria="nav.favorites">
@@ -132,74 +138,93 @@
         <!-- Hero editorial -->
         <div class="hero" data-reveal>
           <div class="hero-copy">
-            <h1 class="hero-title" id="menuTitle" data-i18n="hero.h1">El ponche caliente que abraza.</h1>
-            <p class="hero-lead" data-i18n="hero.lead">Reinvención artesanal del ponche hondureño: coco dulce natural, panela de trapiche, canela en vara y cacao 70% Atucún, servido a 85 °C en el clásico pocillo de aluminio.</p>
+            <span class="eyebrow" data-i18n="hero.kicker">Horchata tradicional con un giro de fresa</span>
+            <h1 class="hero-title" id="menuTitle" data-i18n="hero.h1">A fresh twist on a traditional favorite.</h1>
+            <p class="hero-lead" data-i18n="hero.lead">BerryRush Horchata combines the familiar taste of rice horchata with the sweet flavor of fresh strawberries. Made with rice, cinnamon, milk, vanilla and strawberries, and served cold.</p>
             <div class="hero-actions">
               <button class="btn btn-primary btn-lg" type="button" data-action="scroll-catalog">
-                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span data-i18n="hero.ctaOrder">Ver menú y ordenar</span>
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span data-i18n="hero.ctaOrder">See the menu and order</span>
               </button>
               <button class="btn btn-secondary btn-lg" type="button" data-action="switch-view" data-view="heritage">
-                <i class="fa-solid fa-mug-saucer" aria-hidden="true"></i><span data-i18n="hero.ctaStory">Conocer el pocillo</span>
+                <i class="fa-solid fa-mug-saucer" aria-hidden="true"></i><span data-i18n="hero.ctaStory">Discover the product</span>
               </button>
-            </div>
-            <div class="hero-proof">
-              <div class="stars" aria-hidden="true">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              </div>
-              <span data-i18n="hero.rating">4.9 de 5 · 128 reseñas</span>
             </div>
           </div>
 
           <div class="hero-visual">
             <div class="hero-halo" aria-hidden="true"></div>
-            <img src="assets/img/ponche-cup-jar.webp" alt="Pocillo de ponche caliente con coco y canela" class="hero-image" width="840" height="1120" fetchpriority="high">
+            <img src="assets/img/berry-cup-hero.webp" alt="Vaso de BerryRush Horchata con su logotipo" class="hero-image" width="620" height="1199" fetchpriority="high">
+            <div class="spin-badge" aria-hidden="true">
+              <svg viewBox="0 0 120 120" focusable="false">
+                <defs><path id="spinRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+                <text><textPath href="#spinRing" textLength="278" lengthAdjust="spacing" data-i18n="hero.spin">FRESH · CREAMY · SERVED COLD · STRAWBERRY · </textPath></text>
+              </svg>
+              <i class="fa-solid fa-heart"></i>
+            </div>
             <div class="floating-card floating-top">
-              <span class="floating-icon"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></span>
-              <span><strong data-i18n="hero.badge">Servido a 85 °C</strong><small data-i18n="hero.badgeSub">Recién preparado</small></span>
+              <span class="floating-icon"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>
+              <span><strong data-i18n="hero.badge">Served cold</strong><small data-i18n="hero.badgeSub">Creamy texture</small></span>
             </div>
             <div class="floating-card floating-bottom">
-              <span class="floating-icon gold"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
-              <span><strong>0% plástico</strong><small data-i18n="trust.cupTitle">Pocillo reutilizable</small></span>
+              <span class="floating-icon gold"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+              <span><strong data-i18n="hero.stat2">Fresh strawberry</strong><small data-i18n="hero.stat2Label">Fruity flavor</small></span>
             </div>
           </div>
 
           <div class="hero-stats">
-            <div><strong data-i18n="hero.stat1">Atucún 70%</strong><span data-i18n="hero.stat1Label">Comayagua Cacao</span></div>
-            <div><strong data-i18n="hero.stat2">Artisanal</strong><span data-i18n="hero.stat2Label">Small-batch recipe</span></div>
-            <div><strong data-i18n="hero.stat3">Thermal Cup</strong><span data-i18n="hero.stat3Label">Traditional aluminum</span></div>
+            <div><strong data-i18n="hero.stat1">Rice & cinnamon</strong><span data-i18n="hero.stat1Label">Traditional base</span></div>
+            <div><strong data-i18n="hero.stat2">Fresh strawberry</strong><span data-i18n="hero.stat2Label">Fruity flavor</span></div>
+            <div><strong data-i18n="hero.stat3">Creamy</strong><span data-i18n="hero.stat3Label">Whole, evaporated & condensed milk</span></div>
+          </div>
+        </div>
+
+        <!-- Franja animada -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span data-i18n="marquee.a">Strawberry Horchata</span>
+              <span data-i18n="marquee.b">Rice &amp; cinnamon</span>
+              <span data-i18n="marquee.c">Creamy texture</span>
+              <span data-i18n="marquee.d">Served cold</span>
+            </div>
+            <div class="marquee-group">
+              <span data-i18n="marquee.a">Strawberry Horchata</span>
+              <span data-i18n="marquee.b">Rice &amp; cinnamon</span>
+              <span data-i18n="marquee.c">Creamy texture</span>
+              <span data-i18n="marquee.d">Served cold</span>
+            </div>
           </div>
         </div>
 
         <!-- Franja de confianza -->
         <div class="trust-strip" data-reveal>
           <div class="trust-item">
-            <span class="trust-icon"><i class="fa-solid fa-fire-burner" aria-hidden="true"></i></span>
-            <div><strong data-i18n="trust.freshTitle">Hecho al momento</strong><span data-i18n="trust.freshDesc">Cada pedido se prepara al instante en nuestra cocina.</span></div>
+            <span class="trust-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span>
+            <div><strong data-i18n="trust.freshTitle">Preparada al momento</strong><span data-i18n="trust.freshDesc">Every drink is prepared fresh with real strawberries.</span></div>
           </div>
           <div class="trust-item">
             <span class="trust-icon"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span>
-            <div><strong data-i18n="trust.deliveryTitle">Entrega en Comayagua</strong><span data-i18n="trust.deliveryDesc">Campus UNAH, centro histórico y domicilio.</span></div>
+            <div><strong data-i18n="trust.deliveryTitle">Recogida y entrega</strong><span data-i18n="trust.deliveryDesc">Pick up your order or order for home delivery.</span></div>
           </div>
           <div class="trust-item">
-            <span class="trust-icon"><i class="fa-solid fa-recycle" aria-hidden="true"></i></span>
-            <div><strong data-i18n="trust.cupTitle">Pocillo reutilizable</strong><span data-i18n="trust.cupDesc">Aluminio tradicional, seguro y libre de plástico.</span></div>
+            <span class="trust-icon"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>
+            <div><strong data-i18n="trust.cupTitle">Served cold</strong><span data-i18n="trust.cupDesc">With ice and a creamy texture in every cup.</span></div>
           </div>
         </div>
 
         <!-- Catálogo -->
         <section class="catalog" id="menu-catalog" aria-labelledby="catalogTitle">
           <div class="section-head" data-reveal>
-            <span class="eyebrow" data-i18n="catalog.eyebrow">Nuestras recetas</span>
-            <h2 class="section-title" id="catalogTitle" data-i18n="catalog.title">Menú de la casa</h2>
-            <p class="section-sub" data-i18n="catalog.subtitle">Bebidas calientes recién preparadas y complementos crujientes para disfrutar en Comayagua.</p>
+            <span class="eyebrow" data-i18n="catalog.eyebrow">Our drink</span>
+            <h2 class="section-title" id="catalogTitle" data-i18n="catalog.title">BerryRush menu</h2>
+            <p class="section-sub" data-i18n="catalog.subtitle">Freshly made strawberry horchata, in individual cups and sharing sizes.</p>
           </div>
 
           <div class="catalog-toolbar" data-reveal>
             <div class="category-pills" role="group" aria-label="Filtrar por categoría">
-              <button class="cat-pill active" type="button" data-action="filter" data-cat="all" data-i18n="catalog.all">Todo el menú</button>
-              <button class="cat-pill" type="button" data-action="filter" data-cat="cups" data-i18n="catalog.cups">Pocillos individuales</button>
-              <button class="cat-pill" type="button" data-action="filter" data-cat="combos" data-i18n="catalog.combos">Packs para eventos</button>
-              <button class="cat-pill" type="button" data-action="filter" data-cat="snacks" data-i18n="catalog.snacks">Acompañamientos</button>
+              <button class="cat-pill active" type="button" data-action="filter" data-cat="all" data-i18n="catalog.all">Full menu</button>
+              <button class="cat-pill" type="button" data-action="filter" data-cat="cups" data-i18n="catalog.cups">Individual</button>
+              <button class="cat-pill" type="button" data-action="filter" data-cat="combos" data-i18n="catalog.combos">Event packs</button>
             </div>
             <div class="toolbar-right">
               <span class="results-count" id="resultsCount" aria-live="polite"></span>
@@ -220,8 +245,8 @@
 
           <div class="empty-state" id="catalogEmpty" hidden>
             <span class="empty-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
-            <h3 data-i18n="catalog.emptyTitle">No encontramos ese ponche</h3>
-            <p data-i18n="catalog.emptyDesc">Prueba con otra búsqueda o revisa todas nuestras recetas.</p>
+            <h3 data-i18n="catalog.emptyTitle">We couldn't find that drink</h3>
+            <p data-i18n="catalog.emptyDesc">Try another search or check the full menu.</p>
             <button class="btn btn-secondary" type="button" data-action="clear-filters">
               <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-i18n="catalog.clear">Limpiar filtros</span>
             </button>
@@ -232,18 +257,18 @@
         <div class="value-grid" data-reveal>
           <article class="value-card">
             <span class="value-number">01</span>
-            <h3>Ingredientes de origen</h3>
-            <p>Coco natural, panela de trapiche, canela en corteza y cacao Atucún de Comayagua.</p>
+            <h3 data-i18n="value.ingTitle">Creamy base</h3>
+            <p data-i18n="value.ingDesc">Rice, cinnamon, whole milk, evaporated and condensed milk, vanilla and fresh strawberries.</p>
           </article>
           <article class="value-card">
             <span class="value-number">02</span>
-            <h3>Servicio cuidadoso</h3>
-            <p>Preparado al momento y entregado caliente en el pocillo térmico tradicional.</p>
+            <h3 data-i18n="value.freshTitle">Made to order</h3>
+            <p data-i18n="value.freshDesc">Prepared fresh for every order and served cold with ice.</p>
           </article>
           <article class="value-card">
             <span class="value-number">03</span>
-            <h3>Compra local</h3>
-            <p>Tu pedido, tus favoritos y tu historial se guardan únicamente en este dispositivo.</p>
+            <h3 data-i18n="value.localTitle">Local purchase</h3>
+            <p data-i18n="value.localDesc">Your order, favorites and history are saved only on this device.</p>
           </article>
         </div>
 
@@ -251,94 +276,112 @@
     </section>
 
     <!-- ====================================================================
-         VISTA 2: HISTORIA Y POCILLO
+         VISTA 2: PRODUCTO (antes historia)
          ==================================================================== -->
     <section class="view-panel" id="view-heritage" aria-labelledby="heritageTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="heritage.eyebrow">Identidad y patrimonio</span>
-          <h1 class="page-title" id="heritageTitle" data-i18n="heritage.title">El pocillo de aluminio tradicional</h1>
-          <p class="section-sub" data-i18n="heritage.subtitle">Un homenaje al calor del hogar hondureño y a la nobleza de nuestros ingredientes.</p>
+          <span class="eyebrow" data-i18n="heritage.eyebrow">About the product</span>
+          <h1 class="page-title" id="heritageTitle" data-i18n="heritage.title">Strawberry horchata, with all the traditional flavor</h1>
+          <p class="section-sub" data-i18n="heritage.subtitle">A fresh version of traditional horchata, made for a familiar taste with a strawberry touch.</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card" data-reveal>
-            <span class="feature-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span>
-            <h2 data-i18n="heritage.box1Title">Eficiencia térmica confortante</h2>
-            <p data-i18n="heritage.box1Desc">El pocillo de aluminio transfiere la calidez del ponche directamente a las manos, generando esa sensación nostálgica de abrazo y afecto familiar mientras preserva el bouquet aromático de la canela.</p>
+            <span class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            <h2 data-i18n="heritage.box1Title">Strawberry flavor</h2>
+            <p data-i18n="heritage.box1Desc">Combines the familiar taste of rice horchata with the sweetness of strawberries, in a colorful, pleasant drink.</p>
           </article>
           <article class="feature-card" data-reveal style="--i:1">
-            <span class="feature-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
-            <h2 data-i18n="heritage.box2Title">Cacao 70% Atucún de Comayagua</h2>
-            <p data-i18n="heritage.box2Desc">Promovemos la agroindustria local de Comayagua incorporando chocolate artesanal bean-to-bar de la más alta pureza, creando un maridaje inigualable con las notas dulces del coco.</p>
+            <span class="feature-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+            <h2 data-i18n="heritage.box2Title">Creamy texture</h2>
+            <p data-i18n="heritage.box2Desc">Whole milk, evaporated milk, condensed milk and vanilla give the drink a smooth, creamy base.</p>
           </article>
           <article class="feature-card" data-reveal style="--i:2">
-            <span class="feature-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
-            <h2 data-i18n="heritage.box3Title">Cero plásticos de un solo uso</h2>
-            <p data-i18n="heritage.box3Desc">Envase metálico 100% reutilizable, seguro y duradero. Una propuesta comprometida con la sostenibilidad ambiental y el orgullo por nuestras raíces culturales.</p>
+            <span class="feature-icon"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>
+            <h2 data-i18n="heritage.box3Title">Served cold</h2>
+            <p data-i18n="heritage.box3Desc">Served cold over ice, perfect to enjoy at any time of the day.</p>
           </article>
         </div>
 
         <blockquote class="quote-card" data-reveal>
           <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
-          <p data-i18n="heritage.quote">“El ponche no es solo una bebida: es la memoria cálida de una casa hondureña.”</p>
-          <cite data-i18n="heritage.quoteAuthor">Equipo Catracho Ponche</cite>
+          <p data-i18n="heritage.quote">“A fresh twist on a traditional favorite.”</p>
+          <cite data-i18n="heritage.quoteAuthor">BerryRush Horchata team</cite>
         </blockquote>
+
+        <article class="logo-feature" data-reveal>
+          <img src="assets/img/berry-logo.png" alt="Logotipo BerryRush Horchata" width="260" height="260" loading="lazy">
+          <div>
+            <span class="tag" data-i18n="logo.eyebrow">Visual identity</span>
+            <h2 data-i18n="logo.title">About our logo</h2>
+            <p data-i18n="logo.text">The logo features a cup with a smiling strawberry, representing the main flavor of the drink. The pink and red colors communicate sweetness, freshness and the strawberry theme. The playful design reflects a friendly and fun beverage brand.</p>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ====================================================================
-         VISTA 3: PROCESO CULINARIO
+         VISTA 3: INGREDIENTES (antes proceso)
          ==================================================================== -->
     <section class="view-panel" id="view-craft" aria-labelledby="craftTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="craft.eyebrow">Bitácora gastronómica real</span>
-          <h1 class="page-title" id="craftTitle" data-i18n="craft.title">Proceso de elaboración en cocina</h1>
-          <p class="section-sub" data-i18n="craft.subtitle">Registro fotográfico real de las sesiones prácticas de formulación desarrolladas por las estudiantes de UNAH en Comayagua.</p>
-          <p class="hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> <span data-i18n="craft.hint">Haz clic en una fotografía para ampliarla.</span></p>
+          <span class="eyebrow" data-i18n="craft.eyebrow">What goes into every cup</span>
+          <h1 class="page-title" id="craftTitle" data-i18n="craft.title">BerryRush ingredients</h1>
+          <p class="section-sub" data-i18n="craft.subtitle">The ingredients that give BerryRush its creamy strawberry taste.</p>
         </div>
 
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></span>
+            <h2 data-i18n="ing.baseTitle">Base</h2>
+            <p data-i18n="ing.baseList">Rice · Water · Cinnamon · Whole milk</p>
+          </article>
+          <article class="feature-card" data-reveal style="--i:1">
+            <span class="feature-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+            <h2 data-i18n="ing.creamyTitle">Creamy flavor</h2>
+            <p data-i18n="ing.creamyList">Evaporated milk · Condensed milk · Vanilla</p>
+          </article>
+          <article class="feature-card" data-reveal style="--i:2">
+            <span class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            <h2 data-i18n="ing.strawTitle">Strawberry & serving</h2>
+            <p data-i18n="ing.strawList">Strawberries · Ice</p>
+          </article>
+        </div>
+
+        <p class="hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> <span data-i18n="craft.hint">Click a photo to enlarge it.</span></p>
+
         <div class="gallery-grid">
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-prep-panela.jpg" data-title-key="craft.phase1Title" data-desc-key="craft.phase1Desc" data-reveal>
-            <img src="assets/img/real-prep-panela.jpg" alt="Molienda de panela" loading="lazy" width="1200" height="1600">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-hero.webp" data-title-key="craft.phase1Title" data-desc-key="craft.phase1Desc" data-reveal>
+            <img src="assets/img/berry-cup-hero.webp" alt="Vaso de BerryRush Horchata" loading="lazy" width="620" height="1199">
             <span class="gallery-badge">01</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase1Title">Molienda de panela</strong><small data-i18n="craft.phase1Desc">Corte artesanal de dulce de caña para lograr una disolución perfecta.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase1Title">BerryRush cup</strong><small data-i18n="craft.phase1Desc">Strawberry horchata over ice, ready to take away.</small></span>
           </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-prep-milk-cinnamon.jpg" data-title-key="craft.phase2Title" data-desc-key="craft.phase2Desc" data-reveal style="--i:1">
-            <img src="assets/img/real-prep-milk-cinnamon.jpg" alt="Infusión de canela en leche" loading="lazy" width="1200" height="1600">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-jar.webp" data-title-key="craft.phase2Title" data-desc-key="craft.phase2Desc" data-reveal style="--i:1">
+            <img src="assets/img/berry-jar.webp" alt="Horchata de fresa en jarra de vidrio con canela" loading="lazy" width="682" height="598">
             <span class="gallery-badge">02</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase2Title">Infusión de canela en vara</strong><small data-i18n="craft.phase2Desc">Hervor a 78 °C para extraer los aceites esenciales aromáticos.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase2Title">In a glass jar</strong><small data-i18n="craft.phase2Desc">Creamy texture with a cinnamon stick.</small></span>
           </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-prep-mixer-eggs.jpg" data-title-key="craft.phase3Title" data-desc-key="craft.phase3Desc" data-reveal style="--i:2">
-            <img src="assets/img/real-prep-mixer-eggs.jpg" alt="Emulsión de yemas" loading="lazy" width="1200" height="1600">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-slice.webp" data-title-key="craft.phase3Title" data-desc-key="craft.phase3Desc" data-reveal style="--i:2">
+            <img src="assets/img/berry-cup-slice.webp" alt="Vaso de horchata con una rodaja de fresa" loading="lazy" width="682" height="593">
             <span class="gallery-badge">03</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase3Title">Emulsión de yemas</strong><small data-i18n="craft.phase3Desc">Batido uniforme para lograr una base cremosa y aterciopelada.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase3Title">With fresh strawberries</strong><small data-i18n="craft.phase3Desc">Pieces of real fruit that add flavor and color.</small></span>
           </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-prep-coconut-flakes.jpg" data-title-key="craft.phase4Title" data-desc-key="craft.phase4Desc" data-reveal style="--i:3">
-            <img src="assets/img/real-prep-coconut-flakes.jpg" alt="Coco rallado tostado" loading="lazy" width="960" height="1280">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-top.webp" data-title-key="craft.phase4Title" data-desc-key="craft.phase4Desc" data-reveal style="--i:3">
+            <img src="assets/img/berry-cup-top.webp" alt="Vista desde arriba de BerryRush Horchata con hielo" loading="lazy" width="597" height="598">
             <span class="gallery-badge">04</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase4Title">Hidratación de coco rallado</strong><small data-i18n="craft.phase4Desc">Virutas dulces que otorgan cuerpo y perfil tropical.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase4Title">Top view</strong><small data-i18n="craft.phase4Desc">Ice, soft foam and an intense pink color.</small></span>
           </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-oven-dehydrated-apples.jpg" data-title-key="craft.phase5Title" data-desc-key="craft.phase5Desc" data-reveal>
-            <img src="assets/img/real-oven-dehydrated-apples.jpg" alt="Manzanas deshidratadas en horno" loading="lazy" width="1600" height="1200">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-goblet.webp" data-title-key="craft.phase5Title" data-desc-key="craft.phase5Desc" data-reveal>
+            <img src="assets/img/berry-goblet.webp" alt="Horchata de fresa servida en copa de vidrio" loading="lazy" width="1152" height="1536">
             <span class="gallery-badge">05</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase5Title">Manzanas deshidratadas</strong><small data-i18n="craft.phase5Desc">Chips crujientes horneados lentamente con canela.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase5Title">In a glass goblet</strong><small data-i18n="craft.phase5Desc">An elegant presentation to enjoy.</small></span>
           </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-prep-stove-pot.jpg" data-title-key="craft.phase6Title" data-desc-key="craft.phase6Desc" data-reveal style="--i:1">
-            <img src="assets/img/real-prep-stove-pot.jpg" alt="Cocción lenta en olla" loading="lazy" width="1200" height="1600">
+          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-trio.webp" data-title-key="craft.phase6Title" data-desc-key="craft.phase6Desc" data-reveal style="--i:1">
+            <img src="assets/img/berry-trio.webp" alt="Tres vasos de BerryRush Horchata con fresas" loading="lazy" width="1448" height="1086">
             <span class="gallery-badge">06</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase6Title">Cocción lenta en olla</strong><small data-i18n="craft.phase6Desc">Supervisión térmica exacta para amalgamar aromas.</small></span>
-          </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-team-photo-1.jpg" data-title-key="craft.phase7Title" data-desc-key="craft.phase7Desc" data-reveal style="--i:2">
-            <img src="assets/img/real-team-photo-1.jpg" alt="Equipo de estudiantes en cocina" loading="lazy" width="1200" height="1600">
-            <span class="gallery-badge">07</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase7Title">Trabajo en equipo</strong><small data-i18n="craft.phase7Desc">Estudiantes investigadoras en el laboratorio de cocina.</small></span>
-          </button>
-          <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/real-product-cup-close.jpg" data-title-key="craft.phase8Title" data-desc-key="craft.phase8Desc" data-reveal style="--i:3">
-            <img src="assets/img/real-product-cup-close.jpg" alt="Ponche servido en pocillo" loading="lazy" width="1200" height="1600">
-            <span class="gallery-badge">08</span>
-            <span class="gallery-caption"><strong data-i18n="craft.phase8Title">Servicio en pocillo</strong><small data-i18n="craft.phase8Desc">Presentación final servida en pocillo tradicional de aluminio.</small></span>
+            <span class="gallery-caption"><strong data-i18n="craft.phase6Title">Family pack</strong><small data-i18n="craft.phase6Desc">Several servings ready to celebrate.</small></span>
           </button>
         </div>
       </div>
@@ -350,9 +393,9 @@
     <section class="view-panel" id="view-calculator" aria-labelledby="calcTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="calc.eyebrow">Celebraciones y catering</span>
-          <h1 class="page-title" id="calcTitle" data-i18n="calc.title">Ponche para tus eventos</h1>
-          <p class="section-sub" data-i18n="calc.subtitle">¿Tienes una reunión familiar, cumpleaños o evento en Comayagua? Simula tus porciones requeridas y agrega el lote directo a tu pedido.</p>
+          <span class="eyebrow" data-i18n="calc.eyebrow">Celebrations & events</span>
+          <h1 class="page-title" id="calcTitle" data-i18n="calc.title">BerryRush for your events</h1>
+          <p class="section-sub" data-i18n="calc.subtitle">Hosting a gathering, birthday or event? Calculate the servings you need and add the batch straight to your order.</p>
         </div>
 
         <div class="calc-panel" data-reveal>
@@ -365,19 +408,19 @@
           </div>
 
           <div class="ingredient-grid">
-            <div class="ingredient-card"><span data-i18n="calc.milk">Leche entera</span><strong id="evMilk">6.0 L</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.coconut">Coco dulce</span><strong id="evCoconut">840 g</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.panela">Panela pura</span><strong id="evPanela">720 g</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.cinnamon">Canela en vara</span><strong id="evCinnamon">10 varas</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.apples">Manzanas horneadas</span><strong id="evApples">24 rodajas</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.cacao">Cacao Atucún</span><strong id="evCacao">360 g</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.rice">Arroz</span><strong id="evRice">720 g</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.milk">Leche entera</span><strong id="evMilk">2880 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.evaporated">Leche evaporada</span><strong id="evEvaporated">1440 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.condensed">Leche condensada</span><strong id="evCondensed">960 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.strawberry">Fresas frescas</span><strong id="evStrawberry">960 g</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.cinnamon">Canela en vara</span><strong id="evCinnamon">12 varas</strong></div>
           </div>
 
           <div class="calc-summary">
             <div class="calc-estimate">
               <span data-i18n="calc.estimate">Estimado del lote</span>
-              <div class="calc-estimate-row"><small data-i18n="calc.packs">Packs de 1.5 L</small><strong id="evPacks">4</strong></div>
-              <div class="calc-estimate-row"><small data-i18n="calc.units">Pocillos individuales</small><strong id="evUnits">0</strong></div>
+              <div class="calc-estimate-row"><small data-i18n="calc.packs">Packs de 6 porciones</small><strong id="evPacks">4</strong></div>
+              <div class="calc-estimate-row"><small data-i18n="calc.units">Vasos individuales</small><strong id="evUnits">0</strong></div>
               <div class="calc-estimate-row total"><small data-i18n="calc.total">Total estimado</small><strong id="evTotal">L 1,160.00</strong></div>
             </div>
             <div class="calc-action">
@@ -392,57 +435,56 @@
     </section>
 
     <!-- ====================================================================
-         VISTA 5: EQUIPO UNAH
+         VISTA 5: NOSOTROS (misión, visión, objetivos)
          ==================================================================== -->
     <section class="view-panel" id="view-team" aria-labelledby="teamTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="team.eyebrow">Liderazgo académico</span>
-          <h1 class="page-title" id="teamTitle" data-i18n="team.title">Equipo de investigación y asesoría</h1>
-          <p class="section-sub" data-i18n="team.subtitle">Proyecto desarrollado para la cátedra de Inglés Técnico en la Universidad Nacional Autónoma de Honduras (UNAH), Comayagua.</p>
+          <span class="eyebrow" data-i18n="team.eyebrow">Mission & vision</span>
+          <h1 class="page-title" id="teamTitle" data-i18n="team.title">About BerryRush Horchata</h1>
+          <p class="section-sub" data-i18n="team.subtitle">We prepare and offer delicious strawberry horchata made with carefully selected ingredients.</p>
         </div>
 
-        <article class="advisor-card" data-reveal>
-          <span class="advisor-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
-          <div>
-            <span class="tag" data-i18n="team.advisorRole">Catedrática guía y asesora docente</span>
-            <h2 data-i18n="team.advisorName">Licda. María Elena Martínez</h2>
-            <p data-i18n="team.advisorDept">Departamento de Inglés Técnico · Universidad Nacional Autónoma de Honduras</p>
-            <span class="advisor-date" data-i18n="team.advisorDate">Presentado el 21 de octubre de 2026 · Comayagua, Honduras</span>
-          </div>
-        </article>
-
-        <h2 class="subsection-title" data-i18n="team.studentsTitle">Estudiantes creadoras del proyecto</h2>
-        <div class="students-grid">
-          <article class="student-card" data-reveal><span class="student-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h3>Rosy Beatriz Escobar Ventura</h3><p data-i18n="team.studentRole">Estudiante desarrolladora</p></article>
-          <article class="student-card" data-reveal style="--i:1"><span class="student-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h3>Lauren Gabriela Escobar Rios</h3><p data-i18n="team.studentRole">Estudiante desarrolladora</p></article>
-          <article class="student-card" data-reveal style="--i:2"><span class="student-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h3>Andrea Mabel Regalado Bardales</h3><p data-i18n="team.studentRole">Estudiante desarrolladora</p></article>
-          <article class="student-card" data-reveal style="--i:3"><span class="student-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h3>Isis Hanay Euceda Hernández</h3><p data-i18n="team.studentRole">Estudiante desarrolladora</p></article>
-          <article class="student-card" data-reveal style="--i:4"><span class="student-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span><h3>Karina Yaricell Castillo Chavarría</h3><p data-i18n="team.studentRole">Estudiante desarrolladora</p></article>
+        <h2 class="subsection-title" data-i18n="team.objTitle">Objectives</h2>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+            <h2 data-i18n="team.objGeneralTitle">General objective</h2>
+            <p data-i18n="team.objGeneralText">To create a refreshing strawberry version of traditional horchata, combining familiar ingredients with a new flavor and an attractive presentation.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--i:1">
+            <span class="feature-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+            <h2 data-i18n="team.objTitle">Objectives</h2>
+            <ul class="objective-list">
+              <li data-i18n="team.obj1">Combine rice, cinnamon, milk and strawberries in one drink.</li>
+              <li data-i18n="team.obj2">Offer a cold and creamy drink with a pleasant strawberry flavor.</li>
+              <li data-i18n="team.obj3">Present a creative product inspired by a traditional drink.</li>
+            </ul>
+          </article>
         </div>
 
         <div class="mission-grid">
           <article class="feature-card" data-reveal>
-            <h2 data-i18n="team.missionTitle">Nuestra misión</h2>
-            <p data-i18n="team.missionText">Elaborar y ofrecer una versión modernizada del tradicional ponche caliente hondureño, utilizando ingredientes innovadores de primera calidad que preserven su esencia cultural mientras brindan una experiencia de bebida auténtica y de primer nivel.</p>
+            <h2 data-i18n="team.missionTitle">Our mission</h2>
+            <p data-i18n="team.missionText">To prepare and offer delicious strawberry horchata, made with carefully selected ingredients, providing a refreshing experience while celebrating the taste of a traditional beverage.</p>
           </article>
           <article class="feature-card" data-reveal style="--i:1">
-            <h2 data-i18n="team.visionTitle">Nuestra visión</h2>
-            <p data-i18n="team.visionText">Convertirnos en una marca referente en el mercado de bebidas convencionales y funcionales, revolucionando el ponche tradicional, resaltando el orgullo cultural a nivel local e introduciendo sabores catrachos icónicos en mercados internacionales para el año 2031.</p>
+            <h2 data-i18n="team.visionTitle">Our vision</h2>
+            <p data-i18n="team.visionText">To become a recognized beverage brand for its creative flavor, quality and appealing presentation, bringing a fresh strawberry touch to traditional horchata.</p>
           </article>
         </div>
 
         <div class="instagram-card" data-reveal>
           <div>
             <span class="tag" data-i18n="team.instagramTag">Canal oficial</span>
-            <h2 data-i18n="team.instagramTitle">Síguenos en @CATRACHO_PONCHE</h2>
-            <p data-i18n="team.instagramDesc">Canal oficial para enterarte de degustaciones en campus y eventos especiales en Comayagua.</p>
-            <a href="https://instagram.com/CATRACHO_PONCHE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <h2 data-i18n="team.instagramTitle">Follow us @BERRYRUSHHORCHATA_</h2>
+            <p data-i18n="team.instagramDesc">Discover BerryRush Horchata and stay up to date with our news.</p>
+            <a href="https://instagram.com/BERRYRUSHHORCHATA_" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i><span data-i18n="team.instagramBtn">Ver Instagram</span>
             </a>
           </div>
           <div class="qr-frame">
-            <img src="assets/img/instagram-qr.jpg" alt="Código QR del Instagram oficial" loading="lazy" width="606" height="1024">
+            <img src="assets/img/berry-instagram-qr-brand.png" alt="Código QR del Instagram oficial de BerryRush Horchata" loading="lazy" width="640" height="639">
           </div>
         </div>
       </div>
@@ -471,12 +513,12 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#menu" data-action="switch-view" data-view="menu">
-          <img src="assets/img/logo-160.webp" alt="Logotipo Catracho Ponche" class="brand-logo" width="46" height="46" loading="lazy">
-          <span class="brand-copy"><strong>Catracho Ponche</strong><span data-i18n="brand.tagline">Warmth in a Cup</span></span>
+          <img src="assets/img/berry-logo-160.webp" alt="Logotipo BerryRush Horchata" class="brand-logo" width="46" height="46" loading="lazy">
+          <span class="brand-copy"><strong>BerryRush Horchata</strong><span data-i18n="brand.tagline">Strawberry Horchata</span></span>
         </a>
-        <p data-i18n="footer.tagline">Ponche artesanal hondureño, preparado con ingredientes locales y servido con orgullo catracho.</p>
+        <p data-i18n="footer.tagline">Artisanal strawberry horchata, creamy and served cold.</p>
         <div class="footer-social">
-          <a href="https://instagram.com/CATRACHO_PONCHE" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://instagram.com/BERRYRUSHHORCHATA_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -489,23 +531,23 @@
 
       <div class="footer-col">
         <h3 data-i18n="footer.info">Proyecto</h3>
-        <button type="button" data-action="switch-view" data-view="heritage" data-i18n="footer.heritage">Historia y pocillo</button>
-        <button type="button" data-action="switch-view" data-view="craft" data-i18n="footer.craft">Proceso culinario</button>
-        <button type="button" data-action="switch-view" data-view="team" data-i18n="footer.team">Equipo UNAH</button>
+        <button type="button" data-action="switch-view" data-view="heritage" data-i18n="footer.heritage">Producto</button>
+        <button type="button" data-action="switch-view" data-view="craft" data-i18n="footer.craft">Ingredientes</button>
+        <button type="button" data-action="switch-view" data-view="team" data-i18n="footer.team">Nosotros</button>
       </div>
 
       <div class="footer-col">
         <h3 data-i18n="footer.contact">Contacto</h3>
-        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-i18n="footer.location">Comayagua, Honduras</span></p>
-        <p><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span data-i18n="footer.instagram">@CATRACHO_PONCHE</span></p>
-        <p><i class="fa-regular fa-clock" aria-hidden="true"></i> <span data-i18n="footer.hoursValue">Lunes a sábado · 9:00 a. m. – 8:00 p. m.</span></p>
+        <p><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="footer.location">Pedidos en línea</span></p>
+        <p><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span data-i18n="footer.instagram">@BERRYRUSHHORCHATA_</span></p>
+        <p><i class="fa-regular fa-clock" aria-hidden="true"></i> <span data-i18n="footer.hoursValue">Order online and we confirm via Instagram</span></p>
         <p class="footer-payments"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="footer.payments">Cash on delivery · Bank Transfer · Card</span></p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> Catracho Coconut Ponche · <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
-      <p data-i18n="footer.academicDesc">Desarrollado para la cátedra de Inglés Técnico, UNAH Comayagua, 2026.</p>
+      <p>© <span id="year">2026</span> BerryRush Horchata · <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+      <p data-i18n="footer.academicDesc">Strawberry horchata · BerryRush Horchata · 2026.</p>
       <p class="footer-local"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="footer.local">Datos guardados localmente en tu navegador.</span></p>
     </div>
   </footer>
@@ -517,8 +559,8 @@
     <aside class="cart-drawer mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación">
       <header class="drawer-head mobile-drawer-head">
         <div class="mobile-nav-brand">
-          <img src="assets/img/logo-160.webp" alt="Catracho Ponche" width="34" height="34">
-          <span>Catracho Ponche</span>
+          <img src="assets/img/berry-logo-160.webp" alt="BerryRush Horchata" width="34" height="34">
+          <span>BerryRush Horchata</span>
         </div>
         <button class="icon-btn ghost" type="button" data-action="close-nav" aria-label="Cerrar menú">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -530,16 +572,16 @@
           <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menú</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="heritage" data-nav-view="heritage">
-          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Historia</span>
+          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Producto</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="craft" data-nav-view="craft">
-          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Proceso</span>
+          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredientes</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="calculator" data-nav-view="calculator">
           <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Eventos</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="team" data-nav-view="team">
-          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Equipo</span>
+          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Nosotros</span>
         </button>
         <button class="nav-link nav-link-account" type="button" data-action="open-account" data-nav-view="account">
           <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">Mi cuenta</span>
@@ -555,7 +597,7 @@
             <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="nav.cart">Mi pedido</span>
           </button>
         </div>
-        <p class="drawer-tagline" data-i18n="brand.tagline">Warmth in a Cup</p>
+        <p class="drawer-tagline" data-i18n="brand.tagline">Strawberry Horchata</p>
       </div>
     </aside>
   </div>
@@ -581,15 +623,15 @@
         <div class="field-group">
           <label class="field-label" for="cartDelivery" data-i18n="cart.deliveryLabel">Lugar de entrega</label>
           <select id="cartDelivery" class="input">
-            <option value="unah" data-i18n="delivery.unah">Campus UNAH Comayagua</option>
-            <option value="center" data-i18n="delivery.center">Parque Central / Centro</option>
-            <option value="express" data-i18n="delivery.express">Bulevar / Domicilio</option>
+            <option value="unah" data-i18n="delivery.unah">Recoger en tienda</option>
+            <option value="center" data-i18n="delivery.center">Entrega en zona céntrica</option>
+            <option value="express" data-i18n="delivery.express">Entrega a domicilio</option>
           </select>
         </div>
 
         <div class="coupon-row">
           <label class="sr-only" for="couponInput" data-i18n="cart.couponLabel">Cupón de descuento</label>
-          <input type="text" id="couponInput" class="input" data-i18n-placeholder="cart.couponPlaceholder" placeholder="Cupón (ej. UNAH2026)" autocomplete="off">
+          <input type="text" id="couponInput" class="input" data-i18n-placeholder="cart.couponPlaceholder" placeholder="Cupón (ej. BERRY10)" autocomplete="off">
           <button class="btn btn-secondary" type="button" data-action="apply-coupon" data-i18n="cart.apply">Aplicar</button>
         </div>
         <div class="coupon-feedback" id="couponFeedback" hidden>
@@ -658,6 +700,11 @@
             <span data-i18n="auth.remember">Mantener mi sesión iniciada</span>
           </label>
 
+          <div class="demo-login">
+            <span data-i18n="auth.demoHint">Demo account:</span>
+            <button class="link-btn" type="button" data-action="demo-fill" data-i18n="auth.demoFill">Use demo account</button>
+          </div>
+
           <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">
             <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i><span data-i18n="auth.loginBtn">Iniciar sesión</span>
           </button>
@@ -721,7 +768,7 @@
           <button class="link-btn center" type="button" data-action="auth-tab" data-mode="login" data-i18n="auth.switchLogin">¿Ya tienes cuenta? Inicia sesión</button>
         </form>
 
-        <p class="auth-local-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="auth.localNote">Este proyecto es académico y guarda todo en localStorage. No uses contraseñas reales.</span></p>
+        <p class="auth-local-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="auth.localNote">Guarda todo en este navegador. No uses contraseñas reales.</span></p>
       </div>
     </div>
   </div>
@@ -803,19 +850,19 @@
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="unah" checked>
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.unah">Campus UNAH Comayagua</strong><small data-i18n="delivery.unahDesc">Punto de entrega frente a la biblioteca.</small></span>
+                  <span class="option-body"><strong data-i18n="delivery.unah">Recoger en tienda</strong><small data-i18n="delivery.unahDesc">Recoge tu pedido en el punto de venta.</small></span>
                   <span class="option-price"><em data-i18n="delivery.unahEta">15–25 min</em><strong data-i18n="delivery.free">Gratis</strong></span>
                 </label>
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="center">
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.center">Parque Central / Centro</strong><small data-i18n="delivery.centerDesc">Entrega en el centro histórico de Comayagua.</small></span>
+                  <span class="option-body"><strong data-i18n="delivery.center">Entrega en zona céntrica</strong><small data-i18n="delivery.centerDesc">Entrega en el centro de tu ciudad.</small></span>
                   <span class="option-price"><em data-i18n="delivery.centerEta">25–40 min</em><strong>+ L 15.00</strong></span>
                 </label>
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="express">
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.express">Bulevar / Domicilio</strong><small data-i18n="delivery.expressDesc">Entrega a domicilio dentro de Comayagua.</small></span>
+                  <span class="option-body"><strong data-i18n="delivery.express">Entrega a domicilio</strong><small data-i18n="delivery.expressDesc">Entrega directa a tu casa.</small></span>
                   <span class="option-price"><em data-i18n="delivery.expressEta">35–50 min</em><strong>+ L 30.00</strong></span>
                 </label>
               </div>
@@ -918,7 +965,7 @@
           <div class="checkout-success" id="checkoutSuccess" hidden>
             <span class="success-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
             <h3 data-i18n="checkout.successTitle">¡Gracias por tu compra!</h3>
-            <p data-i18n="checkout.successDesc">Tu pedido quedó registrado en este dispositivo. El equipo de Catracho Ponche lo revisará y te contactará para coordinar la entrega.</p>
+            <p data-i18n="checkout.successDesc">Tu pedido quedó registrado en este dispositivo. El equipo de BerryRush Horchata lo revisará y te contactará para coordinar la entrega.</p>
             <div class="success-meta">
               <div><span data-i18n="checkout.orderRef">Referencia</span><strong id="successOrderId">—</strong></div>
               <div><span data-i18n="checkout.successEta">Entrega estimada</span><strong id="successEta">—</strong></div>
@@ -984,7 +1031,7 @@
   <!-- Notificaciones -->
   <div class="toast-shelf" id="toastShelf" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

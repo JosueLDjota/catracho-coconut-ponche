@@ -1,0 +1,1305 @@
+/* ==========================================================================
+   BERRYRUSH HORCHATA — CAPA VISUAL (rediseño)
+   Se carga después de styles.css. Sobrescribe tokens y componentes.
+   Animaciones: solo transform y opacity (GPU). Nada de blur animado.
+   Respeta prefers-reduced-motion y reduce efectos en celulares.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens: crema, rojo fresa y tinta de frutos rojos
+   -------------------------------------------------------------------------- */
+:root {
+  --font-display: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --canvas: #fff6f3;
+  --canvas-soft: #ffeef2;
+  --surface: #ffffff;
+  --surface-2: #fff9f8;
+  --surface-3: #ffe9ef;
+  --surface-glass: rgba(255, 255, 255, 0.94);
+
+  --copper: #c62f49;
+  --copper-bright: #ec5a72;
+  --copper-deep: #b3263a;
+  --gold: #b3263a;
+  --gold-soft: rgba(218, 57, 83, 0.1);
+
+  --text: #3a0e1c;
+  --text-2: #6b3a48;
+  --muted: #7d5461;
+
+  --line: rgba(58, 14, 28, 0.09);
+  --line-strong: rgba(218, 57, 83, 0.32);
+  --line-focus: #c62f49;
+
+  --shadow-sm: 0 2px 10px rgba(92, 20, 40, 0.07);
+  --shadow-md: 0 14px 32px rgba(92, 20, 40, 0.11);
+  --shadow-lg: 0 30px 64px rgba(92, 20, 40, 0.16);
+  --shadow-glow: 0 12px 26px rgba(218, 57, 83, 0.28);
+
+  --radius-md: 20px;
+  --radius-lg: 26px;
+  --radius-xl: 32px;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--text);
+}
+body {
+  font-family: var(--font-text);
+  -webkit-tap-highlight-color: rgba(218, 57, 83, 0.12);
+}
+::selection {
+  background: rgba(218, 57, 83, 0.2);
+  color: var(--text);
+}
+
+/* El fondo animado oscuro se retira: el crema es el lienzo. */
+.ambient {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Encabezado
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: rgba(255, 246, 243, 0.94);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+.site-header.scrolled {
+  box-shadow: 0 10px 28px rgba(92, 20, 40, 0.08);
+}
+.brand-copy strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.brand-copy > span {
+  color: var(--copper);
+  font-weight: 600;
+}
+.nav-link {
+  border-radius: 999px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.nav-link:hover {
+  color: var(--copper);
+  background: var(--surface-3);
+}
+.nav-link.active {
+  color: #fff;
+  background: var(--copper);
+  box-shadow: var(--shadow-glow);
+}
+.icon-btn,
+.account-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. Tipografía y etiquetas
+   -------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--copper);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.hero-title,
+.page-title,
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--text);
+}
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+}
+.hero-lead,
+.section-sub,
+.page-head p {
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  background:
+    radial-gradient(circle at 88% 14%, #ffd6e2 0%, rgba(255, 214, 226, 0) 42%),
+    linear-gradient(160deg, #ffffff 0%, #fff0f4 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  padding: 44px 40px 36px;
+}
+.hero::before {
+  display: none;
+}
+.hero-title {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-halo {
+  background: radial-gradient(circle, rgba(248, 190, 207, 0.85) 0%, rgba(255, 246, 243, 0) 68%);
+  filter: none;
+}
+.hero-image {
+  border-radius: 999px 999px 40px 40px;
+  background: #ffe0ea;
+  box-shadow: var(--shadow-lg);
+  object-fit: cover;
+}
+.spin-badge {
+  position: absolute;
+  top: auto;
+  bottom: 20%;
+  right: -14px;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--copper);
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+.spin-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #fff;
+  animation: spinRing 16s linear infinite;
+  will-change: transform;
+}
+.spin-badge svg text {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.spin-badge i {
+  font-size: 1.5rem;
+}
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.floating-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  border-radius: 20px;
+}
+.floating-card strong {
+  color: var(--text);
+}
+.floating-card small {
+  color: var(--muted);
+}
+.floating-icon {
+  background: var(--surface-3);
+  color: var(--copper);
+}
+.floating-icon.gold {
+  background: var(--surface-3);
+  color: var(--copper-deep);
+}
+
+.hero-stats {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 22px;
+}
+.hero-stats strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text);
+}
+.hero-stats span {
+  color: var(--muted);
+}
+
+/* Entrada escalonada del hero (opacity + transform) */
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-copy > * {
+  animation: heroIn 0.8s var(--ease) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+.hero-visual {
+  animation: heroIn 1s var(--ease) 0.12s both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Franja animada (marquee)
+   -------------------------------------------------------------------------- */
+.marquee {
+  position: relative;
+  width: 100vw;
+  margin: 44px 0 36px calc(50% - 50vw);
+  padding: 16px 0;
+  overflow: hidden;
+  background: var(--copper);
+  color: #fff;
+  transform: rotate(-1.2deg);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee-group span::after {
+  content: "✦";
+  opacity: 0.85;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   6. Tarjetas de confianza, catálogo y pastillas
+   -------------------------------------------------------------------------- */
+.trust-strip {
+  gap: 14px;
+}
+.trust-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.trust-icon {
+  background: var(--surface-3);
+  color: var(--copper);
+  border-radius: 14px;
+}
+.trust-item strong {
+  color: var(--text);
+  font-family: var(--font-display);
+}
+.trust-item span:last-child {
+  color: var(--muted);
+}
+
+.cat-pill {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-weight: 700;
+}
+.cat-pill:hover {
+  color: var(--copper);
+  border-color: var(--line-strong);
+}
+.cat-pill.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.product-grid {
+  gap: 22px;
+}
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.product-media {
+  margin: 10px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface-3);
+  aspect-ratio: 4 / 4.4;
+}
+.product-media::after {
+  display: none;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.product-badge {
+  top: 14px;
+  left: 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--copper-deep);
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+.fav-btn {
+  background: var(--surface);
+  color: var(--copper);
+  box-shadow: var(--shadow-sm);
+}
+.product-body {
+  padding: 6px 20px 22px;
+}
+.product-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.product-desc,
+.product-specs {
+  color: var(--text-2);
+}
+.product-price strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--copper);
+}
+.product-price span {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .product-card:hover .product-media img {
+    transform: scale(1.06);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Botones
+   -------------------------------------------------------------------------- */
+.btn {
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--copper) 0%, var(--copper-deep) 100%);
+  color: #fff;
+  border: 0;
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 34px rgba(218, 57, 83, 0.36);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover {
+  color: var(--copper);
+  border-color: var(--line-strong);
+}
+
+/* --------------------------------------------------------------------------
+   8. Tarjetas de valor, producto y galería
+   -------------------------------------------------------------------------- */
+.value-card,
+.feature-card,
+.instagram-card,
+.advisor-card,
+.quote-card,
+.logo-feature {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.value-card {
+  padding: 28px;
+}
+.value-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--copper);
+  letter-spacing: 0.04em;
+}
+.value-card h3,
+.feature-card h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--text);
+}
+.feature-icon {
+  background: var(--surface-3);
+  color: var(--copper);
+  border-radius: 16px;
+}
+.quote-card {
+  background: var(--text);
+  border-color: transparent;
+}
+.quote-card p,
+.quote-card cite {
+  color: #fff;
+}
+.quote-card i {
+  color: var(--copper-bright);
+}
+
+.gallery-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-3);
+}
+.gallery-card img {
+  transition: transform 0.7s var(--ease);
+}
+@media (hover: hover) {
+  .gallery-card:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Calculadora
+   -------------------------------------------------------------------------- */
+.calc-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow-md);
+}
+.ingredient-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.ingredient-card strong {
+  font-family: var(--font-display);
+  color: var(--copper-deep);
+}
+
+/* --------------------------------------------------------------------------
+   10. Pie de página en tinta de frutos rojos
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: #2a0a14;
+  color: #fbe3ea;
+  border-top: 0;
+}
+.site-footer h3 {
+  color: #ffd1de;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+.site-footer p,
+.site-footer button,
+.site-footer span,
+.site-footer a {
+  color: #f3c6d3;
+}
+.site-footer .brand-copy strong {
+  color: #fff;
+}
+.site-footer .brand-copy > span {
+  color: #ff8aa0;
+}
+.footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   11. Entrada de secciones: opacity + transform (ya existe data-reveal)
+   -------------------------------------------------------------------------- */
+body.reveal-ready [data-reveal] {
+  transition-timing-function: var(--ease);
+}
+
+/* --------------------------------------------------------------------------
+   12. Celulares: menos capas, menos desenfoque, áreas táctiles cómodas
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .site-header,
+  .overlay,
+  .modal,
+  .cart-drawer,
+  .toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hero {
+    padding-top: 12px;
+  }
+  .hero-title {
+    font-size: clamp(2.3rem, 11.5vw, 3.1rem);
+  }
+  .hero-image {
+    max-width: 74%;
+    margin: 0 auto;
+    box-shadow: var(--shadow-md);
+  }
+  .spin-badge {
+    width: 92px;
+    height: 92px;
+    top: 6%;
+    right: 4%;
+  }
+  .hero .floating-top {
+    display: none;
+  }
+  .spin-badge i {
+    font-size: 1.2rem;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero-stats strong {
+    font-size: 0.92rem;
+  }
+  .product-media {
+    aspect-ratio: 4 / 3.6;
+  }
+  .product-body {
+    padding: 4px 16px 18px;
+  }
+  .marquee {
+    margin-top: 32px;
+  }
+  .marquee-group span {
+    font-size: 0.8rem;
+  }
+  /* Secciones fuera de pantalla no se pintan hasta que llegan */
+  .catalog,
+  .value-grid,
+  .trust-strip,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6b. Franja de confianza minimalista: sin cajas, solo líneas finas
+   -------------------------------------------------------------------------- */
+.trust-strip,
+.trust-strip.trust-strip {
+  gap: 0;
+  margin: 0 0 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.trust-item,
+.trust-item.trust-item {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 24px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.trust-item + .trust-item {
+  border-left: 1px solid var(--line);
+}
+.trust-icon {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  color: var(--copper);
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+.trust-item strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.trust-item span:last-child {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+@media (max-width: 960px) {
+  .trust-strip {
+    margin-bottom: 40px;
+  }
+  .trust-item,
+  .trust-item.trust-item {
+    padding: 18px 2px;
+  }
+  .trust-item + .trust-item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2b. Encabezado minimalista: iconos planos, logo sin marco, cuenta en texto
+   -------------------------------------------------------------------------- */
+.site-header {
+  box-shadow: none;
+}
+.header-shell {
+  gap: 20px;
+}
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+}
+.brand-copy strong {
+  font-size: 0.98rem;
+}
+.brand-copy > span {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+}
+.header-actions {
+  gap: 6px;
+}
+.icon-btn,
+.icon-btn.ghost {
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+.icon-btn:hover {
+  background: var(--surface-3);
+  color: var(--copper);
+  transform: none;
+}
+.icon-btn i {
+  font-size: 1rem;
+}
+.account-btn {
+  height: 40px;
+  padding: 0 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+  font-weight: 600;
+  gap: 6px;
+}
+.account-btn:hover {
+  color: var(--copper);
+}
+.account-avatar {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+  font-size: 0.98rem;
+}
+.account-avatar i {
+  font-size: 1rem;
+}
+.header-search {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.header-search input {
+  background: transparent;
+}
+.nav-link {
+  font-weight: 600;
+}
+.nav-link.active {
+  box-shadow: none;
+}
+.nav-link.active,
+.nav-link:hover {
+  background: none;
+}
+.nav-link.active {
+  color: var(--copper);
+  background: none;
+}
+.nav-link.active::after,
+.nav-link:hover::after {
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   12b. Barra de catálogo minimalista: sin caja, solo líneas finas
+   -------------------------------------------------------------------------- */
+.catalog-toolbar {
+  padding: 0 0 18px;
+  margin-bottom: 28px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  gap: 14px 24px;
+}
+.category-pills {
+  gap: 8px;
+}
+.cat-pill {
+  min-height: 40px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+.cat-pill:hover {
+  border-color: var(--text-2);
+  color: var(--text);
+  background: transparent;
+}
+.cat-pill.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+  box-shadow: none;
+}
+.toolbar-right {
+  gap: 18px;
+}
+.results-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.sort-control {
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--muted);
+}
+.sort-control i {
+  color: var(--muted);
+}
+.sort-control select {
+  min-height: 40px;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.sort-control select option {
+  background: #ffffff;
+  color: var(--text);
+}
+@media (max-width: 720px) {
+  .catalog-toolbar {
+    padding-bottom: 14px;
+  }
+  .category-pills {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .cat-pill {
+    flex-shrink: 0;
+  }
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Movimiento reducido: sin animaciones decorativas
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .spin-badge svg,
+  .marquee-track,
+  .hero-copy > *,
+  .hero-visual {
+    animation: none !important;
+  }
+  .marquee {
+    transform: none;
+  }
+  .product-card,
+  .product-media img,
+  .gallery-card img,
+  .btn {
+    transition: none !important;
+  }
+}
+
+/* Acceso de demostración en el inicio de sesión */
+.demo-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Selector de idioma: texto mínimo en el encabezado */
+.lang-toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 8px 6px;
+  min-height: 36px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 8px;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.lang-toggle:hover,
+.lang-toggle:focus-visible { opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Pulido visual final: alineación, contraste y bloques sin huecos
+   -------------------------------------------------------------------------- */
+
+/* Tarjetas de producto: el precio queda alineado aunque el nombre ocupe dos líneas */
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.product-card .product-price {
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+.product-card .product-actions {
+  margin-top: 0;
+}
+
+/* Galería de ingredientes: texto claro sobre un degradado suave */
+.gallery-card::after {
+  background: linear-gradient(180deg, rgba(58, 14, 28, 0) 42%, rgba(58, 14, 28, 0.82) 100%);
+}
+.gallery-caption strong {
+  color: #fff;
+}
+.gallery-caption small {
+  color: rgba(255, 255, 255, 0.86);
+}
+.gallery-badge {
+  background: rgba(58, 14, 28, 0.72);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Objetivos: dos tarjetas ocupan el ancho completo, sin hueco vacío */
+#view-team .feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.objective-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.objective-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.objective-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+
+/* QR de Instagram: marco blanco limpio con colores de marca */
+.qr-frame {
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+.qr-frame img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+/* Tira de confianza: iconos de ancho fijo para que títulos y textos queden alineados */
+.trust-strip > * > i:first-child,
+.trust-strip > * > svg:first-child {
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+  margin-right: 8px;
+}
+
+/* Icono de la tira de confianza con ancho fijo (la primera caja de cada elemento) */
+.trust-strip .trust-item > .trust-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  display: inline-flex;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Revisión completa: legibilidad mínima y áreas táctiles
+   -------------------------------------------------------------------------- */
+.hero-stats span,
+.ingredient-card span,
+.calc-note,
+.calc-estimate-row span,
+.calc-estimate-row small,
+.site-footer p,
+.site-footer span {
+  font-size: 0.8rem;
+}
+.product-specs {
+  font-size: 0.76rem;
+}
+.product-badge,
+.gallery-badge,
+.tag {
+  font-size: 0.72rem;
+}
+.lang-toggle {
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Modales y paneles en tema claro (sobrescribe las superficies oscuras de styles.css)
+   El velo de fondo (.overlay) se mantiene; el contenido pasa a crema y blanco.
+   -------------------------------------------------------------------------- */
+.overlay .modal,
+.overlay .cart-drawer,
+.overlay .drawer {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+.overlay .modal-head,
+.overlay .drawer-head,
+.overlay .modal-foot,
+.overlay .drawer-footer,
+.overlay .drawer-footer-actions {
+  background: transparent !important;
+  border-color: var(--line) !important;
+}
+.overlay .modal-head h2,
+.overlay .drawer-head h2,
+.overlay .modal-head p,
+.overlay .drawer-head p {
+  color: var(--text);
+}
+.overlay .modal-head p,
+.overlay .drawer-head p,
+.overlay .drawer-count,
+.overlay .step-sub,
+.overlay .calc-note {
+  color: var(--text-2) !important;
+}
+.overlay [class*="panel"],
+.overlay [class*="box"],
+.overlay [class*="summary"],
+.overlay [class*="card"],
+.overlay [class*="tile"],
+.overlay [class*="chip"],
+.overlay [class*="option"],
+.overlay [class*="method"],
+.overlay [class*="item"],
+.overlay [class*="ticket-paper"],
+.overlay [class*="delivery"] {
+  background: var(--surface-2) !important;
+  color: var(--text);
+  border-color: var(--line) !important;
+}
+.overlay input,
+.overlay select,
+.overlay textarea,
+.overlay .input {
+  background: #fff !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+.overlay input::placeholder,
+.overlay textarea::placeholder {
+  color: var(--muted);
+}
+.overlay .field-label,
+.overlay label {
+  color: var(--text-2);
+}
+.overlay .auth-tabs {
+  background: var(--surface-3) !important;
+  border-color: var(--line) !important;
+}
+.overlay .auth-tab {
+  color: var(--text-2);
+}
+.overlay .auth-tab.active {
+  background: var(--surface) !important;
+  color: var(--copper-deep) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.overlay .auth-local-note {
+  color: var(--muted) !important;
+  border-top-color: var(--line) !important;
+}
+.overlay .auth-local-note i {
+  color: var(--copper);
+}
+.overlay .lightbox-modal {
+  background: var(--surface) !important;
+}
+.overlay .lightbox-body,
+.overlay .ticket-body {
+  background: var(--surface-2) !important;
+}
+
+/* Superficies internas que seguían oscuras (carrito, personalización) */
+.overlay .cart-footer,
+.overlay .qty-stepper,
+.overlay .qty-control,
+.overlay .product-detail-media {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+.overlay .product-detail-media {
+  background: var(--surface-3) !important;
+}
+
+/* Total de personalización: una sola línea, sin cortar el precio */
+.product-detail-total strong,
+#pmTotal {
+  white-space: nowrap;
+}
+.product-detail-total {
+  min-width: max-content;
+}
+
+/* Franja de métricas de la cuenta: superficie clara */
+.member-strip {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+}
+
+/* Checkout en una columna: el resumen de productos conserva su altura y se ve completo */
+@media (max-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    overflow-y: auto;
+  }
+  .checkout-summary {
+    flex: none;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+    background: var(--surface-2) !important;
+  }
+  .checkout-summary .summary-items {
+    max-height: none;
+    overflow: visible;
+  }
+}
+.checkout-steps em,
+.checkout-steps li {
+  font-style: normal;
+}
+.checkout-steps li {
+  color: var(--text-2);
+}
+
+/* Cuenta: carné de socio y bloque de último pedido en tema claro */
+.member-pass,
+.member-spotlight {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+.member-pass h1,
+.member-pass h2,
+.member-pass h3,
+.member-pass strong,
+.member-spotlight h2,
+.member-spotlight h3,
+.member-spotlight strong {
+  color: var(--text);
+}
+.member-spotlight-empty h3,
+.member-spotlight-empty strong {
+  color: var(--copper-deep) !important;
+}
+.member-pass p,
+.member-pass .member-contact,
+.member-spotlight p,
+.member-spotlight-empty p {
+  color: var(--text-2);
+}
+.member-pass-actions .btn-secondary {
+  background: var(--surface);
+}
+
+/* Avisos (toast) en tema claro: superficie blanca con texto legible */
+.toast {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Cargador global en tema claro */
+.global-loader {
+  background: rgba(255, 246, 243, 0.72) !important;
+}
+.loader-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.loader-message {
+  color: var(--text) !important;
+}
+.apple-spinner {
+  border-color: rgba(218, 57, 83, 0.18) !important;
+  border-top-color: var(--copper) !important;
+}
+
+/* Métodos de pago: la opción elegida se ve claramente seleccionada */
+#paymentOptions .option-card {
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+#paymentOptions .option-card.selected {
+  background: var(--surface) !important;
+  border-color: var(--copper) !important;
+  box-shadow: 0 0 0 3px rgba(218, 57, 83, 0.14);
+}
+#paymentOptions .option-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  color: #fff;
+  flex-shrink: 0;
+}
+#paymentOptions .option-check i {
+  font-size: 0.6rem;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+#paymentOptions .option-card.selected .option-check {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+#paymentOptions .option-card.selected .option-check i {
+  opacity: 1;
+}
+
+/* Marca de selección de pago: gana sobre la regla genérica de paneles */
+#paymentOptions .option-check {
+  background: var(--surface) !important;
+}
+#paymentOptions .option-card.selected .option-check {
+  background: var(--copper) !important;
+  border-color: var(--copper) !important;
+}

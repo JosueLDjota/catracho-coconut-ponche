@@ -1,5 +1,5 @@
 /**
- * Catracho Coconut Ponche — Tienda local
+ * BerryRush Horchata — Tienda local
  * Catálogo, favoritos, autenticación, carrito, checkout y comprobantes.
  * Toda la persistencia vive en localStorage. No hay backend ni envío de datos.
  */
@@ -11,41 +11,34 @@
      1. Catálogo y configuración
      ========================================================================== */
 
+  /* Catálogo BerryRush Horchata.
+     Precios de ejemplo (HNL / USD): ajústalos a tu lista de precios real. */
   const PRODUCTS = [
     {
-      id: "ponche-clasico",
+      id: "berry-vaso",
       key: "p1",
       category: "cups",
       priceHNL: 65,
       priceUSD: 2.6,
-      image: "assets/img/ponche-cup-jar.webp",
-      rating: 4.9,
-      reviews: 128,
-      canAddAlcohol: true,
+      image: "assets/img/berry-cup-hero.webp",
       customizable: true
     },
     {
-      id: "ponche-yuscaran",
+      id: "berry-jarra",
       key: "p2",
       category: "cups",
-      priceHNL: 85,
-      priceUSD: 3.4,
-      image: "assets/img/real-product-cup-close.jpg",
-      rating: 4.8,
-      reviews: 74,
-      canAddAlcohol: false,
+      priceHNL: 75,
+      priceUSD: 3.0,
+      image: "assets/img/berry-jar.webp",
       customizable: true
     },
     {
-      id: "ponche-cacao-atucun",
+      id: "berry-copa",
       key: "p3",
       category: "cups",
       priceHNL: 80,
       priceUSD: 3.2,
-      image: "assets/img/cup-top-view.webp",
-      rating: 4.9,
-      reviews: 96,
-      canAddAlcohol: true,
+      image: "assets/img/berry-goblet.webp",
       customizable: true
     },
     {
@@ -54,32 +47,17 @@
       category: "combos",
       priceHNL: 290,
       priceUSD: 11.6,
-      image: "assets/img/real-product-cup-jar.jpg",
-      rating: 5,
-      reviews: 41,
-      canAddAlcohol: true,
+      image: "assets/img/berry-trio.webp",
       customizable: true
-    },
-    {
-      id: "tarro-manzanas",
-      key: "p5",
-      category: "snacks",
-      priceHNL: 55,
-      priceUSD: 2.2,
-      image: "assets/img/dehydrated-apples-cutout.webp",
-      rating: 4.7,
-      reviews: 63,
-      canAddAlcohol: false,
-      customizable: false
     }
   ];
 
   const MODIFIERS = {
-    yuscaran: { price: 15, shortKey: "mod.yuscaran" },
-    apples: { price: 10, shortKey: "mod.apples" },
-    cookies: { price: 10, shortKey: "mod.cookies" }
+    fresa: { price: 15, shortKey: "mod.fresa" },
+    canela: { price: 5, shortKey: "mod.canela" },
+    vainilla: { price: 5, shortKey: "mod.vainilla" }
   };
-  const MODIFIER_ORDER = ["yuscaran", "apples", "cookies"];
+  const MODIFIER_ORDER = ["fresa", "canela", "vainilla"];
 
   const DELIVERY = {
     unah: { fee: 0, labelKey: "delivery.unah", etaKey: "delivery.unahEta", requiresAddress: false },
@@ -88,29 +66,29 @@
   };
 
   const VALID_COUPONS = {
-    UNAH2026: 10,
-    PONCHE10: 10,
-    CATRACHO15: 15,
-    TRADICION20: 20,
+    BERRY10: 10,
+    RUSH10: 10,
+    BERRY15: 15,
+    HORCHATA20: 20,
     FIESTA25: 25
   };
   const VIEWS = ["menu", "heritage", "craft", "calculator", "team", "account"];
 
   const STORAGE = {
-    users: "ccp:users:v1",
-    session: "ccp:session:v1",
-    cart: "ccp:cart:v1",
-    orders: "ccp:orders:v1",
-    favorites: "ccp:favorites:v1",
-    coupon: "ccp:coupon:v1",
-    prefs: "ccp:prefs:v1",
-    sequence: "ccp:orderSequence:v1",
-    lang: "catracho_store_lang"
+    users: "brh:users:v1",
+    session: "brh:session:v1",
+    cart: "brh:cart:v1",
+    orders: "brh:orders:v1",
+    favorites: "brh:favorites:v1",
+    coupon: "brh:coupon:v1",
+    prefs: "brh:prefs:v1",
+    sequence: "brh:orderSequence:v1",
+    lang: "berryrush_store_lang"
   };
 
   const DEMO_USER = {
     name: "Cliente Demo",
-    email: "demo@catracho.hn",
+    email: "demo@berryrush.hn",
     phone: "9999-9999",
     password: "demo1234"
   };
@@ -246,36 +224,6 @@
   /* ==========================================================================
      4. Persistencia y migración
      ========================================================================== */
-
-  function migrateLegacyData() {
-    const hasNewCart = localStorage.getItem(STORAGE.cart) != null;
-    if (!hasNewCart) {
-      const legacy = readJSON("catracho_cart", null);
-      if (Array.isArray(legacy) && legacy.length) {
-        const converted = legacy.map((item) => {
-          const labels = Array.isArray(item.labels) ? item.labels.join(" ").toLowerCase() : "";
-          return {
-            productId: item.productId,
-            qty: item.qty,
-            modifiers: {
-              yuscaran: labels.includes("yuscar") || labels.includes("yusc"),
-              apples: labels.includes("manzana"),
-              cookies: labels.includes("galleta")
-            }
-          };
-        });
-        const sanitized = sanitizeCart(converted);
-        if (sanitized.length) writeJSON(STORAGE.cart, sanitized);
-      }
-    }
-
-    try {
-      localStorage.removeItem("catracho_cart");
-      localStorage.removeItem("catracho_sb_collapsed");
-    } catch (error) {
-      /* Sin acción: la migración es best-effort. */
-    }
-  }
 
   function loadPreferences() {
     const prefs = readJSON(STORAGE.prefs, {});
@@ -757,12 +705,14 @@
           </button>
         </div>
         <div class="product-body">
+          ${product.reviews ? `
           <div class="product-rating">
             <span class="stars" aria-hidden="true">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </span>
-            <span>${product.rating.toFixed(1)} · ${escapeHtml(t("catalog.reviews", { n: product.reviews }))}</span>
+            <span>${escapeHtml(t("catalog.reviews", { n: product.reviews }))}</span>
           </div>
+          ` : ""}
           <h3 class="product-title">${name}</h3>
           <p class="product-desc">${description}</p>
           <div class="product-specs">${specs}</div>
@@ -825,11 +775,9 @@
     const modifierButtons = [];
 
     if (product.customizable) {
-      if (product.canAddAlcohol) {
-        modifierButtons.push(renderModifierButton("yuscaran", modifiers));
-      }
-      modifierButtons.push(renderModifierButton("apples", modifiers));
-      modifierButtons.push(renderModifierButton("cookies", modifiers));
+      modifierButtons.push(renderModifierButton("fresa", modifiers));
+      modifierButtons.push(renderModifierButton("canela", modifiers));
+      modifierButtons.push(renderModifierButton("vainilla", modifiers));
     }
 
     const modifierSection = modifierButtons.length
@@ -853,10 +801,12 @@
           <img src="${escapeHtml(product.image)}" alt="${escapeHtml(productName(product))}" width="700" height="900">
         </div>
         <div class="product-detail-body">
+          ${product.reviews ? `
           <div class="product-rating">
             <span class="stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-            <span>${product.rating.toFixed(1)} · ${escapeHtml(t("catalog.reviews", { n: product.reviews }))}</span>
+            <span>${escapeHtml(t("catalog.reviews", { n: product.reviews }))}</span>
           </div>
+          ` : ""}
           <p class="product-detail-desc">${escapeHtml(productDescription(product))}</p>
           <div class="product-detail-specs">${escapeHtml(productSpecs(product))}</div>
           <div class="product-detail-price">
@@ -1450,7 +1400,7 @@
     const loader = $("#globalLoader");
     const msgEl = $("#loaderMessage");
     if (!loader) return Promise.resolve();
-    if (msgEl) msgEl.textContent = message || "Processing...";
+    if (msgEl) msgEl.textContent = message || t("loader.default");
     loader.classList.add("active");
     return new Promise((resolve) => {
       setTimeout(() => {
@@ -1494,7 +1444,7 @@
         return;
       }
 
-      await showGlobalLoader("Signing into Catracho Club...", 500);
+      await showGlobalLoader(t("loader.signingIn"), 500);
 
       saveSession(user, $("#loginRemember").checked);
       updateAccountUI();
@@ -1573,7 +1523,7 @@
       list.push(user);
       if (!writeJSON(STORAGE.users, list)) return;
 
-      await showGlobalLoader("Creating your member pass...", 600);
+      await showGlobalLoader(t("loader.creating"), 600);
 
       saveSession(user, true);
       updateAccountUI();
@@ -1586,7 +1536,7 @@
   }
 
   async function logout() {
-    await showGlobalLoader("Signing out...", 450);
+    await showGlobalLoader(t("loader.signingOut"), 450);
     state.session = null;
     state.accountTab = "summary";
     try {
@@ -1622,7 +1572,7 @@
     const year = Number.isNaN(created.getTime()) ? new Date().getFullYear() : created.getFullYear();
     const raw = String((user && user.id) || "").replace(/[^a-z0-9]/gi, "").toUpperCase();
     const tail = (raw.slice(-4) || "0000").padStart(4, "0");
-    return "CCP-" + year + "-" + tail;
+    return "BRH-" + year + "-" + tail;
   }
 
   function memberStatusChip(order) {
@@ -1975,7 +1925,7 @@
     if (!sequence || sequence.year !== year) sequence = { year, n: 0 };
     sequence.n = (parseInt(sequence.n, 10) || 0) + 1;
     writeJSON(STORAGE.sequence, sequence);
-    return "CCP-" + year + "-" + String(sequence.n).padStart(4, "0");
+    return "BRH-" + year + "-" + String(sequence.n).padStart(4, "0");
   }
 
   function saveOrder(order) {
@@ -2326,6 +2276,10 @@
     }
 
     state.lastOrder = order;
+    ["cardNumber", "cardName", "cardExpiry", "cardCvv"].forEach((id) => {
+      const field = $("#" + id);
+      if (field) field.value = "";
+    });
     state.prefs.address = data.address;
     state.prefs.schedule = data.scheduleId;
     savePreferences();
@@ -2341,7 +2295,7 @@
     updateBadges();
     renderCart();
 
-    showGlobalLoader("Preparing your handcrafted order voucher...", 800).then(() => {
+    showGlobalLoader(t("loader.preparing"), 800).then(() => {
       setLoading(button, false);
       showCheckoutSuccess(order);
       toast(t("toast.orderPlaced", { id: order.id }), "success");
@@ -2400,7 +2354,7 @@
     if (!order || !order.customer || !order.totals || !Array.isArray(order.items)) return "";
     const delivery = DELIVERY[order.deliveryId] || DELIVERY.unah;
     const lines = [];
-    lines.push("*PEDIDO — CATRACHO COCONUT PONCHE*");
+    lines.push("*PEDIDO — BERRYRUSH HORCHATA*");
     lines.push("Ref: *#" + order.id + "*");
     lines.push("Cliente: *" + order.customer.name + "*");
     lines.push("Teléfono: " + order.customer.phone);
@@ -2424,7 +2378,7 @@
     lines.push("Entrega: " + (order.totals.deliveryFee === 0 ? t("delivery.free") : formatHNL(order.totals.deliveryFee)));
     lines.push("*TOTAL: " + formatHNL(order.totals.total) + "*");
     lines.push("");
-    lines.push("_Pedido registrado localmente · UNAH Comayagua._");
+    lines.push("_Pedido registrado localmente · BerryRush Horchata._");
     return lines.join("\n");
   }
 
@@ -2469,9 +2423,9 @@
 
     container.innerHTML = `
       <div class="ticket-brand">
-        <img src="assets/img/logo-160.webp" alt="Catracho Ponche" width="48" height="48">
-        <h3>Catracho Coconut Ponche</h3>
-        <p>UNAH Comayagua · Inglés Técnico · 2026</p>
+        <img src="assets/img/berry-logo-160.webp" alt="BerryRush Horchata" width="48" height="48">
+        <h3>BerryRush Horchata</h3>
+        <p>Strawberry Horchata · 2026</p>
       </div>
       <div class="ticket-meta">
         <div><span>${escapeHtml(t("ticket.ref"))}</span><strong>#${escapeHtml(order.id)}</strong></div>
@@ -2550,15 +2504,26 @@
      18. Calculadora de eventos
      ========================================================================== */
 
+  /* Receta orientativa por porción (≈350 ml).
+     AJUSTAR con la receta real de BerryRush antes de usar la calculadora. */
+  const RECIPE_PER_SERVING = {
+    rice: 30,        // g de arroz
+    wholeMilk: 120,  // ml de leche entera
+    evaporated: 60,  // ml de leche evaporada
+    condensed: 40,   // ml de leche condensada
+    strawberry: 40,  // g de fresas frescas
+    cinnamon: 0.5    // varas de canela por porción
+  };
+
   function updateEventBatch(value) {
     const servings = clamp(parseInt(value, 10) || 1, 1, 500);
 
-    const milk = (servings * 0.25).toFixed(1);
-    const coconut = Math.round(servings * 35);
-    const panela = Math.round(servings * 30);
-    const cinnamon = Math.max(1, Math.round(servings * 0.4));
-    const apples = servings;
-    const cacao = Math.round(servings * 15);
+    const rice = Math.round(servings * RECIPE_PER_SERVING.rice);
+    const wholeMilk = Math.round(servings * RECIPE_PER_SERVING.wholeMilk);
+    const evaporated = Math.round(servings * RECIPE_PER_SERVING.evaporated);
+    const condensed = Math.round(servings * RECIPE_PER_SERVING.condensed);
+    const strawberry = Math.round(servings * RECIPE_PER_SERVING.strawberry);
+    const cinnamon = Math.max(1, Math.round(servings * RECIPE_PER_SERVING.cinnamon));
     const packs = Math.floor(servings / 6);
     const units = servings % 6;
     const estimate = packs * 290 + units * 65;
@@ -2568,12 +2533,12 @@
       if (element) element.textContent = text;
     };
 
-    set("evMilk", milk + " L");
-    set("evCoconut", coconut + " g");
-    set("evPanela", panela + " g");
+    set("evRice", rice + " g");
+    set("evMilk", wholeMilk + " ml");
+    set("evEvaporated", evaporated + " ml");
+    set("evCondensed", condensed + " ml");
+    set("evStrawberry", strawberry + " g");
     set("evCinnamon", cinnamon + " " + (currentLang === "es" ? "varas" : "sticks"));
-    set("evApples", apples + " " + (currentLang === "es" ? "rodajas" : "slices"));
-    set("evCacao", cacao + " g");
     set("evPacks", String(packs));
     set("evUnits", String(units));
     set("evTotal", formatHNL(estimate));
@@ -2591,7 +2556,7 @@
     const units = servings % 6;
 
     if (packs > 0) addToCart("pack-familiar", {}, packs, { silent: true, open: false });
-    if (units > 0) addToCart("ponche-clasico", {}, units, { silent: true, open: false });
+    if (units > 0) addToCart("berry-vaso", {}, units, { silent: true, open: false });
 
     updateBadges();
     renderCart();
@@ -3120,6 +3085,14 @@
   }
 
   function handlePopState() {
+    const openOverlays = $$(".overlay.active");
+    if (openOverlays.length) {
+      /* Los paneles no tienen entrada en el historial: "atrás" cierra el panel
+         y deja la vista actual en su lugar. */
+      openOverlays.forEach((overlay) => closeOverlay(overlay.id));
+      history.pushState(null, "", "#" + state.view);
+      return;
+    }
     switchView(readHashView(), { updateHash: false });
   }
 
@@ -3189,7 +3162,6 @@
      ========================================================================== */
 
   function init() {
-    migrateLegacyData();
     loadPreferences();
     loadFavorites();
     loadCart();
