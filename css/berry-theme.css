@@ -33,6 +33,11 @@
   --line-strong: rgba(218, 57, 83, 0.32);
   --line-focus: #c62f49;
 
+  --success: #1b7f4c;
+  --success-soft: rgba(27, 127, 76, 0.11);
+  --danger: #b82238;
+  --danger-soft: rgba(184, 34, 56, 0.1);
+
   --shadow-sm: 0 2px 10px rgba(92, 20, 40, 0.07);
   --shadow-md: 0 14px 32px rgba(92, 20, 40, 0.11);
   --shadow-lg: 0 30px 64px rgba(92, 20, 40, 0.16);
@@ -71,7 +76,19 @@ body {
   box-shadow: none;
 }
 .site-header.scrolled {
+  background: rgba(255, 246, 243, 0.96);
+  border-bottom-color: var(--line);
   box-shadow: 0 10px 28px rgba(92, 20, 40, 0.08);
+}
+.skip-link {
+  background: var(--copper-deep);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
 }
 .brand-copy strong {
   font-family: var(--font-display);
@@ -201,9 +218,9 @@ body {
 }
 .spin-badge svg text {
   font-family: var(--font-display);
-  font-size: 9px;
+  font-size: 8.4px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
 }
 .spin-badge i {
   font-size: 1.5rem;
@@ -376,6 +393,10 @@ body {
   object-fit: cover;
   transition: transform 0.7s var(--ease);
 }
+.product-media img[src*="berry-cup-hero"],
+.product-detail-media img[src*="berry-cup-hero"] {
+  object-position: center 62%;
+}
 .product-badge {
   top: 14px;
   left: 14px;
@@ -502,6 +523,19 @@ body {
   color: var(--copper-bright);
 }
 
+.gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 960px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .gallery-card {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -525,6 +559,19 @@ body {
   border: 1px solid var(--line);
   border-radius: 30px;
   box-shadow: var(--shadow-md);
+}
+.calc-inputs input[type="number"] {
+  background: var(--surface-2);
+  color: var(--copper-deep);
+  border: 1px solid var(--line-strong);
+}
+.calc-inputs input[type="number"]:focus {
+  background: var(--surface);
+  border-color: var(--copper);
+}
+.calc-action {
+  justify-content: center;
+  gap: 12px;
 }
 .ingredient-card {
   background: var(--surface-2);
@@ -625,14 +672,6 @@ body.reveal-ready [data-reveal] {
   }
   .marquee-group span {
     font-size: 0.8rem;
-  }
-  /* Secciones fuera de pantalla no se pintan hasta que llegan */
-  .catalog,
-  .value-grid,
-  .trust-strip,
-  .site-footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 640px;
   }
 }
 
@@ -759,6 +798,19 @@ body.reveal-ready [data-reveal] {
   background: none;
   color: inherit;
   font-size: 0.98rem;
+}
+.account-avatar:not(:has(i)) {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  color: var(--copper-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
 }
 .account-avatar i {
   font-size: 1rem;
@@ -1092,20 +1144,38 @@ body.reveal-ready [data-reveal] {
 .overlay .calc-note {
   color: var(--text-2) !important;
 }
-.overlay [class*="panel"],
-.overlay [class*="box"],
-.overlay [class*="summary"],
-.overlay [class*="card"],
-.overlay [class*="tile"],
-.overlay [class*="chip"],
-.overlay [class*="option"],
-.overlay [class*="method"],
-.overlay [class*="item"],
-.overlay [class*="ticket-paper"],
-.overlay [class*="delivery"] {
+.overlay .cart-item,
+.overlay .fav-item,
+.overlay .modifier-option,
+.overlay .option-card,
+.overlay .checkout-summary,
+.overlay .summary-box,
+.overlay .ticket-paper,
+.overlay .card-fields,
+.overlay .success-meta > div {
   background: var(--surface-2) !important;
   color: var(--text);
   border-color: var(--line) !important;
+}
+.overlay .checkout-step-panel {
+  background: transparent !important;
+}
+.overlay .option-card.selected {
+  background: var(--surface) !important;
+  border-color: var(--copper) !important;
+  box-shadow: 0 0 0 3px rgba(218, 57, 83, 0.14);
+}
+.overlay .modifier-option.selected {
+  background: var(--surface) !important;
+  border-color: var(--copper) !important;
+  box-shadow: 0 0 0 2px rgba(218, 57, 83, 0.12);
+}
+.overlay .ticket-paper {
+  background: #ffffff !important;
+  box-shadow: var(--shadow-md);
+}
+.ticket-total-row.grand {
+  color: var(--copper-deep) !important;
 }
 .overlay input,
 .overlay select,
@@ -1261,45 +1331,148 @@ body.reveal-ready [data-reveal] {
   border-top-color: var(--copper) !important;
 }
 
-/* Métodos de pago: la opción elegida se ve claramente seleccionada */
-#paymentOptions .option-card {
+/* Métodos de entrega y pago: la opción elegida se ve claramente seleccionada */
+.option-list .option-card {
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-#paymentOptions .option-card.selected {
+.option-list .option-card.selected {
   background: var(--surface) !important;
   border-color: var(--copper) !important;
   box-shadow: 0 0 0 3px rgba(218, 57, 83, 0.14);
 }
-#paymentOptions .option-check {
+.option-list .option-check {
   width: 22px;
   height: 22px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface);
-  border: 1.5px solid var(--line-strong);
+  background: var(--surface) !important;
+  border: 1.5px solid var(--line-strong) !important;
   color: #fff;
   flex-shrink: 0;
 }
-#paymentOptions .option-check i {
+.option-list .option-check i {
   font-size: 0.6rem;
   opacity: 0;
+  color: #fff;
   transition: opacity 0.2s var(--ease);
 }
-#paymentOptions .option-card.selected .option-check {
-  background: var(--copper);
-  border-color: var(--copper);
+.option-list .option-card.selected .option-check {
+  background: var(--copper) !important;
+  border-color: var(--copper) !important;
 }
-#paymentOptions .option-card.selected .option-check i {
+.option-list .option-card.selected .option-check i {
   opacity: 1;
 }
 
-/* Marca de selección de pago: gana sobre la regla genérica de paneles */
-#paymentOptions .option-check {
-  background: var(--surface) !important;
+/* Búsqueda móvil, pie de modal de producto y cuenta en tema claro */
+@media (max-width: 1120px) {
+  .site-header.search-open .header-search {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+  }
 }
-#paymentOptions .option-card.selected .option-check {
-  background: var(--copper) !important;
-  border-color: var(--copper) !important;
+@media (max-width: 720px) {
+  .product-detail {
+    min-width: 0;
+  }
+  .product-detail-body {
+    padding: 18px 18px 14px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .product-detail-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface) !important;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 20px rgba(92, 20, 40, 0.08) !important;
+  }
+  .product-detail-footer [data-action="pm-add"] {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+    width: 100%;
+  }
+}
+
+/* Cuenta: invitación sin sesión, pestañas, avatares y tarjetas internas en tema claro */
+.member-avatar i {
+  background: var(--copper);
+  border: 2px solid var(--surface);
+  color: #fff;
+}
+.member-tab:hover {
+  background: var(--surface-3);
+  color: var(--copper);
+}
+.member-tab[aria-selected="true"] {
+  color: #fff;
+  background: linear-gradient(135deg, var(--copper) 0%, var(--copper-deep) 100%);
+}
+.order-stop:first-child .order-stop-dot {
+  color: #fff;
+}
+.order-stop-body,
+.member-fav-row,
+.profile-sheet {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.profile-sheet-foot {
+  background: var(--surface-2);
+}
+.member-invite {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(218, 57, 83, 0.08) 0%, transparent 48%),
+    var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.member-invite-steps {
+  background: var(--surface-2);
+  border-left-color: var(--line);
+}
+
+/* Menú móvil: logo circular limpio y enlaces redondeados */
+.mobile-nav-brand img {
+  border-radius: 50%;
+  border: 0;
+}
+.mobile-drawer-links .nav-link,
+.mobile-drawer-links .nav-link-account {
+  border-radius: 14px;
+}
+.mobile-drawer-links .nav-link-account {
+  margin-top: 10px;
+  border-top: 0;
+  padding-top: 12px;
+  border: 1px solid var(--line);
+}
+.mobile-drawer-links .nav-link.active,
+.mobile-drawer-links .nav-link-account.active {
+  background: var(--surface-3);
+  color: var(--copper-deep);
+  border-color: var(--line-strong);
+}
+
+/* Notificaciones toast: no tapan el botón de checkout del carrito ni botones inferiores en móvil */
+.toast-shelf {
+  left: 22px;
+  right: auto;
+  bottom: 22px;
+}
+@media (max-width: 720px) {
+  .toast-shelf {
+    top: calc(var(--header-h) + 10px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+  }
 }
