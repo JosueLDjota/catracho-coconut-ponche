@@ -83,11 +83,11 @@
     coupon: "brh:coupon:v1",
     prefs: "brh:prefs:v1",
     sequence: "brh:orderSequence:v1",
-    lang: "berryrush_store_lang"
+    lang: "berryrush_store_lang_v2"
   };
 
   const DEMO_USER = {
-    name: "Cliente Demo",
+    name: "Demo Customer",
     email: "demo@berryrush.hn",
     phone: "9999-9999",
     password: "demo1234"

@@ -19,7 +19,7 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+  <a class="skip-link" href="#mainContent" data-i18n="common.skipLink">Skip to main content</a>
 
   <!-- Fondo ambiental animado panorámico -->
   <div class="ambient" aria-hidden="true">
@@ -56,68 +56,68 @@
   <header class="site-header" id="siteHeader">
     <div class="header-shell">
 
-      <a class="brand" href="#menu" data-action="switch-view" data-view="menu" aria-label="BerryRush Horchata — Inicio">
-        <img src="assets/img/berry-logo-160.webp" alt="Logotipo BerryRush Horchata" class="brand-logo" width="46" height="46">
+      <a class="brand" href="#menu" data-action="switch-view" data-view="menu" aria-label="BerryRush Horchata — Home">
+        <img src="assets/img/berry-logo-160.webp" alt="BerryRush Horchata logo" class="brand-logo" width="46" height="46">
         <span class="brand-copy">
           <strong>BerryRush Horchata</strong>
           <span data-i18n="brand.tagline">Strawberry Horchata</span>
         </span>
       </a>
 
-      <nav class="primary-nav" id="primaryNav" aria-label="Navegación principal">
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
         <button class="nav-link active" type="button" data-action="switch-view" data-view="menu" data-nav-view="menu">
-          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menú</span>
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menu</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="heritage" data-nav-view="heritage">
-          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Producto</span>
+          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Product</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="craft" data-nav-view="craft">
-          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredientes</span>
+          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredients</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="calculator" data-nav-view="calculator">
-          <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Eventos</span>
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Events</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="team" data-nav-view="team">
-          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Nosotros</span>
+          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">About us</span>
         </button>
         <button class="nav-link nav-link-account" type="button" data-action="open-account" data-nav-view="account">
-          <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">Mi cuenta</span>
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">My account</span>
         </button>
       </nav>
 
       <div class="header-actions">
         <form class="header-search" id="headerSearch" role="search" autocomplete="off">
           <i class="fa-solid fa-magnifying-glass search-glyph" aria-hidden="true"></i>
-          <input type="search" id="searchInput" data-i18n-placeholder="catalog.searchPlaceholder" placeholder="Buscar en el menú…" aria-label="Buscar productos" data-i18n-aria="nav.search">
-          <button type="button" class="search-clear" data-action="clear-search" aria-label="Limpiar búsqueda" data-i18n-aria="catalog.searchClear">
+          <input type="search" id="searchInput" data-i18n-placeholder="catalog.searchPlaceholder" placeholder="Search the menu…" aria-label="Search products" data-i18n-aria="nav.search">
+          <button type="button" class="search-clear" data-action="clear-search" aria-label="Clear search" data-i18n-aria="catalog.searchClear">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
           </button>
         </form>
 
-        <button class="icon-btn search-toggle" type="button" data-action="toggle-search" aria-label="Buscar productos" data-i18n-aria="nav.search">
+        <button class="icon-btn search-toggle" type="button" data-action="toggle-search" aria-label="Search products" data-i18n-aria="nav.search">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </button>
 
-        <button class="lang-toggle" id="langToggle" type="button" data-action="toggle-language" aria-label="Cambiar idioma" data-i18n-aria="nav.lang" data-i18n-title="nav.lang">
+        <button class="lang-toggle" id="langToggle" type="button" data-action="toggle-language" aria-label="Change language" data-i18n-aria="nav.lang" data-i18n-title="nav.lang">
           <span id="langBtnLabel">ES</span>
         </button>
 
-        <button class="icon-btn" type="button" data-action="open-favorites" aria-label="Favoritos" data-i18n-aria="nav.favorites">
+        <button class="icon-btn" type="button" data-action="open-favorites" aria-label="Favorites" data-i18n-aria="nav.favorites">
           <i class="fa-solid fa-heart" aria-hidden="true"></i>
           <span class="icon-badge" id="favoritesCount" hidden>0</span>
         </button>
 
-        <button class="icon-btn cart-trigger" type="button" data-action="open-cart" aria-label="Mi pedido" data-i18n-aria="nav.cart">
+        <button class="icon-btn cart-trigger" type="button" data-action="open-cart" aria-label="My order" data-i18n-aria="nav.cart">
           <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
           <span class="icon-badge" id="cartCount" hidden>0</span>
         </button>
 
         <button class="account-btn" type="button" data-action="open-account" id="accountBtn">
           <span class="account-avatar" id="accountAvatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-          <span class="account-label" id="accountLabel" data-i18n="nav.login">Ingresar</span>
+          <span class="account-label" id="accountLabel" data-i18n="nav.login">Sign in</span>
         </button>
 
-        <button class="icon-btn menu-toggle" type="button" data-action="toggle-nav" aria-label="Abrir menú" aria-expanded="false" aria-controls="navDrawer">
+        <button class="icon-btn menu-toggle" type="button" data-action="toggle-nav" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer">
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
       </div>
@@ -138,7 +138,7 @@
         <!-- Hero editorial -->
         <div class="hero" data-reveal>
           <div class="hero-copy">
-            <span class="eyebrow" data-i18n="hero.kicker">Horchata tradicional con un giro de fresa</span>
+            <span class="eyebrow" data-i18n="hero.kicker">Traditional horchata with a strawberry twist</span>
             <h1 class="hero-title" id="menuTitle" data-i18n="hero.h1">A fresh twist on a traditional favorite.</h1>
             <p class="hero-lead" data-i18n="hero.lead">BerryRush Horchata combines the familiar taste of rice horchata with the sweet flavor of fresh strawberries. Made with rice, cinnamon, milk, vanilla and strawberries, and served cold.</p>
             <div class="hero-actions">
@@ -153,7 +153,7 @@
 
           <div class="hero-visual">
             <div class="hero-halo" aria-hidden="true"></div>
-            <img src="assets/img/berry-cup-hero.webp" alt="Vaso de BerryRush Horchata con su logotipo" class="hero-image" width="620" height="1199" fetchpriority="high">
+            <img src="assets/img/berry-cup-hero.webp" alt="BerryRush Horchata cup with logo" class="hero-image" width="620" height="1199" fetchpriority="high">
             <div class="spin-badge" aria-hidden="true">
               <svg viewBox="0 0 120 120" focusable="false">
                 <defs><path id="spinRing" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
@@ -172,9 +172,9 @@
           </div>
 
           <div class="hero-stats">
-            <div><strong data-i18n="hero.stat1">Rice & cinnamon</strong><span data-i18n="hero.stat1Label">Traditional base</span></div>
+            <div><strong data-i18n="hero.stat1">Rice &amp; cinnamon</strong><span data-i18n="hero.stat1Label">Traditional base</span></div>
             <div><strong data-i18n="hero.stat2">Fresh strawberry</strong><span data-i18n="hero.stat2Label">Fruity flavor</span></div>
-            <div><strong data-i18n="hero.stat3">Creamy</strong><span data-i18n="hero.stat3Label">Whole, evaporated & condensed milk</span></div>
+            <div><strong data-i18n="hero.stat3">Creamy</strong><span data-i18n="hero.stat3Label">Whole, evaporated &amp; condensed milk</span></div>
           </div>
         </div>
 
@@ -200,11 +200,11 @@
         <div class="trust-strip" data-reveal>
           <div class="trust-item">
             <span class="trust-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span>
-            <div><strong data-i18n="trust.freshTitle">Preparada al momento</strong><span data-i18n="trust.freshDesc">Every drink is prepared fresh with real strawberries.</span></div>
+            <div><strong data-i18n="trust.freshTitle">Made to order</strong><span data-i18n="trust.freshDesc">Every drink is prepared fresh with real strawberries.</span></div>
           </div>
           <div class="trust-item">
             <span class="trust-icon"><i class="fa-solid fa-motorcycle" aria-hidden="true"></i></span>
-            <div><strong data-i18n="trust.deliveryTitle">Recogida y entrega</strong><span data-i18n="trust.deliveryDesc">Pick up your order or order for home delivery.</span></div>
+            <div><strong data-i18n="trust.deliveryTitle">Pickup &amp; delivery</strong><span data-i18n="trust.deliveryDesc">Pick up your order or order for home delivery.</span></div>
           </div>
           <div class="trust-item">
             <span class="trust-icon"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>
@@ -221,7 +221,7 @@
           </div>
 
           <div class="catalog-toolbar" data-reveal>
-            <div class="category-pills" role="group" aria-label="Filtrar por categoría">
+            <div class="category-pills" role="group" aria-label="Filter by category">
               <button class="cat-pill active" type="button" data-action="filter" data-cat="all" data-i18n="catalog.all">Full menu</button>
               <button class="cat-pill" type="button" data-action="filter" data-cat="cups" data-i18n="catalog.cups">Individual</button>
               <button class="cat-pill" type="button" data-action="filter" data-cat="combos" data-i18n="catalog.combos">Event packs</button>
@@ -229,13 +229,13 @@
             <div class="toolbar-right">
               <span class="results-count" id="resultsCount" aria-live="polite"></span>
               <label class="sort-control">
-                <span class="sr-only" data-i18n="catalog.sortLabel">Ordenar por</span>
+                <span class="sr-only" data-i18n="catalog.sortLabel">Sort by</span>
                 <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
-                <select id="sortSelect" aria-label="Ordenar productos">
-                  <option value="featured" data-i18n="catalog.sortFeatured">Destacados</option>
-                  <option value="price-asc" data-i18n="catalog.sortPriceAsc">Precio: menor a mayor</option>
-                  <option value="price-desc" data-i18n="catalog.sortPriceDesc">Precio: mayor a menor</option>
-                  <option value="name" data-i18n="catalog.sortName">Nombre A–Z</option>
+                <select id="sortSelect" aria-label="Sort products">
+                  <option value="featured" data-i18n="catalog.sortFeatured">Featured</option>
+                  <option value="price-asc" data-i18n="catalog.sortPriceAsc">Price: low to high</option>
+                  <option value="price-desc" data-i18n="catalog.sortPriceDesc">Price: high to low</option>
+                  <option value="name" data-i18n="catalog.sortName">Name A–Z</option>
                 </select>
               </label>
             </div>
@@ -248,7 +248,7 @@
             <h3 data-i18n="catalog.emptyTitle">We couldn't find that drink</h3>
             <p data-i18n="catalog.emptyDesc">Try another search or check the full menu.</p>
             <button class="btn btn-secondary" type="button" data-action="clear-filters">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-i18n="catalog.clear">Limpiar filtros</span>
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span data-i18n="catalog.clear">Clear filters</span>
             </button>
           </div>
         </section>
@@ -290,7 +290,7 @@
           <article class="feature-card" data-reveal>
             <span class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
             <h2 data-i18n="heritage.box1Title">Strawberry flavor</h2>
-            <p data-i18n="heritage.box1Desc">Combines the familiar taste of rice horchata with the sweetness of strawberries, in a colorful, pleasant drink.</p>
+            <p data-i18n="heritage.box1Desc">Combines the familiar taste of rice horchata with the sweetness of strawberries in a colorful, pleasant drink.</p>
           </article>
           <article class="feature-card" data-reveal style="--i:1">
             <span class="feature-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
@@ -311,7 +311,7 @@
         </blockquote>
 
         <article class="logo-feature" data-reveal>
-          <img src="assets/img/berry-logo.png" alt="Logotipo BerryRush Horchata" width="260" height="260" loading="lazy">
+          <img src="assets/img/berry-logo.png" alt="BerryRush Horchata logo" width="260" height="260" loading="lazy">
           <div>
             <span class="tag" data-i18n="logo.eyebrow">Visual identity</span>
             <h2 data-i18n="logo.title">About our logo</h2>
@@ -345,41 +345,41 @@
           </article>
           <article class="feature-card" data-reveal style="--i:2">
             <span class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
-            <h2 data-i18n="ing.strawTitle">Strawberry & serving</h2>
+            <h2 data-i18n="ing.strawTitle">Strawberry &amp; serving</h2>
             <p data-i18n="ing.strawList">Strawberries · Ice</p>
           </article>
         </div>
 
-        <p class="hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> <span data-i18n="craft.hint">Click a photo to enlarge it.</span></p>
+        <p class="hint"><i class="fa-solid fa-expand" aria-hidden="true"></i> <span data-i18n="craft.hint">Click a photograph to enlarge it.</span></p>
 
         <div class="gallery-grid">
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-hero.webp" data-title-key="craft.phase1Title" data-desc-key="craft.phase1Desc" data-reveal>
-            <img src="assets/img/berry-cup-hero.webp" alt="Vaso de BerryRush Horchata" loading="lazy" width="620" height="1199">
+            <img src="assets/img/berry-cup-hero.webp" alt="BerryRush Horchata cup" loading="lazy" width="620" height="1199">
             <span class="gallery-badge">01</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase1Title">BerryRush cup</strong><small data-i18n="craft.phase1Desc">Strawberry horchata over ice, ready to take away.</small></span>
           </button>
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-jar.webp" data-title-key="craft.phase2Title" data-desc-key="craft.phase2Desc" data-reveal style="--i:1">
-            <img src="assets/img/berry-jar.webp" alt="Horchata de fresa en jarra de vidrio con canela" loading="lazy" width="682" height="598">
+            <img src="assets/img/berry-jar.webp" alt="Strawberry horchata in a glass jar with cinnamon" loading="lazy" width="682" height="598">
             <span class="gallery-badge">02</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase2Title">In a glass jar</strong><small data-i18n="craft.phase2Desc">Creamy texture with a cinnamon stick.</small></span>
           </button>
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-slice.webp" data-title-key="craft.phase3Title" data-desc-key="craft.phase3Desc" data-reveal style="--i:2">
-            <img src="assets/img/berry-cup-slice.webp" alt="Vaso de horchata con una rodaja de fresa" loading="lazy" width="682" height="593">
+            <img src="assets/img/berry-cup-slice.webp" alt="Strawberry horchata cup with a fresh strawberry slice" loading="lazy" width="682" height="593">
             <span class="gallery-badge">03</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase3Title">With fresh strawberries</strong><small data-i18n="craft.phase3Desc">Pieces of real fruit that add flavor and color.</small></span>
           </button>
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-cup-top.webp" data-title-key="craft.phase4Title" data-desc-key="craft.phase4Desc" data-reveal style="--i:3">
-            <img src="assets/img/berry-cup-top.webp" alt="Vista desde arriba de BerryRush Horchata con hielo" loading="lazy" width="597" height="598">
+            <img src="assets/img/berry-cup-top.webp" alt="Top view of BerryRush Horchata over ice" loading="lazy" width="597" height="598">
             <span class="gallery-badge">04</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase4Title">Top view</strong><small data-i18n="craft.phase4Desc">Ice, soft foam and an intense pink color.</small></span>
           </button>
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-goblet.webp" data-title-key="craft.phase5Title" data-desc-key="craft.phase5Desc" data-reveal>
-            <img src="assets/img/berry-goblet.webp" alt="Horchata de fresa servida en copa de vidrio" loading="lazy" width="1152" height="1536">
+            <img src="assets/img/berry-goblet.webp" alt="Strawberry horchata served in a glass goblet" loading="lazy" width="1152" height="1536">
             <span class="gallery-badge">05</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase5Title">In a glass goblet</strong><small data-i18n="craft.phase5Desc">An elegant presentation to enjoy.</small></span>
           </button>
           <button class="gallery-card" type="button" data-action="open-lightbox" data-src="assets/img/berry-trio.webp" data-title-key="craft.phase6Title" data-desc-key="craft.phase6Desc" data-reveal style="--i:1">
-            <img src="assets/img/berry-trio.webp" alt="Tres vasos de BerryRush Horchata con fresas" loading="lazy" width="1448" height="1086">
+            <img src="assets/img/berry-trio.webp" alt="Three BerryRush Horchata cups with strawberries" loading="lazy" width="1448" height="1086">
             <span class="gallery-badge">06</span>
             <span class="gallery-caption"><strong data-i18n="craft.phase6Title">Family pack</strong><small data-i18n="craft.phase6Desc">Several servings ready to celebrate.</small></span>
           </button>
@@ -393,41 +393,41 @@
     <section class="view-panel" id="view-calculator" aria-labelledby="calcTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="calc.eyebrow">Celebrations & events</span>
+          <span class="eyebrow" data-i18n="calc.eyebrow">Celebrations &amp; events</span>
           <h1 class="page-title" id="calcTitle" data-i18n="calc.title">BerryRush for your events</h1>
           <p class="section-sub" data-i18n="calc.subtitle">Hosting a gathering, birthday or event? Calculate the servings you need and add the batch straight to your order.</p>
         </div>
 
         <div class="calc-panel" data-reveal>
           <div class="calc-slider-row">
-            <label for="eventInput" class="calc-label" data-i18n="calc.servings">Número de personas o porciones</label>
+            <label for="eventInput" class="calc-label" data-i18n="calc.servings">Number of people or servings</label>
             <div class="calc-inputs">
-              <input type="range" id="eventSlider" min="1" max="500" value="24" aria-label="Porciones">
-              <input type="number" id="eventInput" min="1" max="500" value="24" inputmode="numeric" aria-label="Porciones">
+              <input type="range" id="eventSlider" min="1" max="500" value="24" aria-label="Servings">
+              <input type="number" id="eventInput" min="1" max="500" value="24" inputmode="numeric" aria-label="Servings">
             </div>
           </div>
 
           <div class="ingredient-grid">
-            <div class="ingredient-card"><span data-i18n="calc.rice">Arroz</span><strong id="evRice">720 g</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.milk">Leche entera</span><strong id="evMilk">2880 ml</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.evaporated">Leche evaporada</span><strong id="evEvaporated">1440 ml</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.condensed">Leche condensada</span><strong id="evCondensed">960 ml</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.strawberry">Fresas frescas</span><strong id="evStrawberry">960 g</strong></div>
-            <div class="ingredient-card"><span data-i18n="calc.cinnamon">Canela en vara</span><strong id="evCinnamon">12 varas</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.rice">Rice</span><strong id="evRice">720 g</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.milk">Whole milk</span><strong id="evMilk">2880 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.evaporated">Evaporated milk</span><strong id="evEvaporated">1440 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.condensed">Condensed milk</span><strong id="evCondensed">960 ml</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.strawberry">Fresh strawberries</span><strong id="evStrawberry">960 g</strong></div>
+            <div class="ingredient-card"><span data-i18n="calc.cinnamon">Cinnamon sticks</span><strong id="evCinnamon">12 sticks</strong></div>
           </div>
 
           <div class="calc-summary">
             <div class="calc-estimate">
-              <span data-i18n="calc.estimate">Estimado del lote</span>
-              <div class="calc-estimate-row"><small data-i18n="calc.packs">Packs de 6 porciones</small><strong id="evPacks">4</strong></div>
-              <div class="calc-estimate-row"><small data-i18n="calc.units">Vasos individuales</small><strong id="evUnits">0</strong></div>
-              <div class="calc-estimate-row total"><small data-i18n="calc.total">Total estimado</small><strong id="evTotal">L 1,160.00</strong></div>
+              <span data-i18n="calc.estimate">Batch estimate</span>
+              <div class="calc-estimate-row"><small data-i18n="calc.packs">6-serving packs</small><strong id="evPacks">4</strong></div>
+              <div class="calc-estimate-row"><small data-i18n="calc.units">Individual cups</small><strong id="evUnits">0</strong></div>
+              <div class="calc-estimate-row total"><small data-i18n="calc.total">Estimated total</small><strong id="evTotal">L 1,160.00</strong></div>
             </div>
             <div class="calc-action">
               <button class="btn btn-primary btn-lg" type="button" data-action="add-batch">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i><span data-i18n="calc.addBatch">Agregar este lote a mi pedido</span>
+                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i><span data-i18n="calc.addBatch">Add this batch to my order</span>
               </button>
-              <p class="calc-note" data-i18n="calc.note">Cálculo orientativo. El equipo confirma disponibilidad e insumos al recibir el pedido.</p>
+              <p class="calc-note" data-i18n="calc.note">Estimates only. The team confirms availability and ingredients when your order is received.</p>
             </div>
           </div>
         </div>
@@ -440,7 +440,7 @@
     <section class="view-panel" id="view-team" aria-labelledby="teamTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="team.eyebrow">Mission & vision</span>
+          <span class="eyebrow" data-i18n="team.eyebrow">Mission &amp; vision</span>
           <h1 class="page-title" id="teamTitle" data-i18n="team.title">About BerryRush Horchata</h1>
           <p class="section-sub" data-i18n="team.subtitle">We prepare and offer delicious strawberry horchata made with carefully selected ingredients.</p>
         </div>
@@ -475,15 +475,15 @@
 
         <div class="instagram-card" data-reveal>
           <div>
-            <span class="tag" data-i18n="team.instagramTag">Canal oficial</span>
+            <span class="tag" data-i18n="team.instagramTag">Official channel</span>
             <h2 data-i18n="team.instagramTitle">Follow us @BERRYRUSHHORCHATA_</h2>
             <p data-i18n="team.instagramDesc">Discover BerryRush Horchata and stay up to date with our news.</p>
             <a href="https://instagram.com/BERRYRUSHHORCHATA_" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <i class="fa-brands fa-instagram" aria-hidden="true"></i><span data-i18n="team.instagramBtn">Ver Instagram</span>
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i><span data-i18n="team.instagramBtn">View Instagram</span>
             </a>
           </div>
           <div class="qr-frame">
-            <img src="assets/img/berry-instagram-qr-brand.png" alt="Código QR del Instagram oficial de BerryRush Horchata" loading="lazy" width="640" height="639">
+            <img src="assets/img/berry-instagram-qr-brand.png" alt="Official BerryRush Horchata Instagram QR code" loading="lazy" width="640" height="639">
           </div>
         </div>
       </div>
@@ -495,9 +495,9 @@
     <section class="view-panel" id="view-account" aria-labelledby="accountTitle" hidden>
       <div class="container">
         <div class="page-head" data-reveal>
-          <span class="eyebrow" data-i18n="account.eyebrow">Área personal</span>
-          <h1 class="page-title" id="accountTitle" data-i18n="account.title">Mi cuenta</h1>
-          <p class="section-sub" data-i18n="account.subtitle">Consulta tus pedidos, favoritos y datos guardados en este dispositivo.</p>
+          <span class="eyebrow" data-i18n="account.eyebrow">Personal area</span>
+          <h1 class="page-title" id="accountTitle" data-i18n="account.title">My account</h1>
+          <p class="section-sub" data-i18n="account.subtitle">Your member pass, purchases, and favorites in one place.</p>
         </div>
         <div id="accountContent"></div>
       </div>
@@ -512,7 +512,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#menu" data-action="switch-view" data-view="menu">
-          <img src="assets/img/berry-logo-160.webp" alt="Logotipo BerryRush Horchata" class="brand-logo" width="46" height="46" loading="lazy">
+          <img src="assets/img/berry-logo-160.webp" alt="BerryRush Horchata logo" class="brand-logo" width="46" height="46" loading="lazy">
           <span class="brand-copy"><strong>BerryRush Horchata</strong><span data-i18n="brand.tagline">Strawberry Horchata</span></span>
         </a>
         <p data-i18n="footer.tagline">Artisanal strawberry horchata, creamy and served cold.</p>
@@ -522,22 +522,22 @@
       </div>
 
       <div class="footer-col">
-        <h3 data-i18n="footer.shop">Tienda</h3>
-        <button type="button" data-action="switch-view" data-view="menu" data-i18n="footer.menu">Menú y pedidos</button>
-        <button type="button" data-action="open-favorites" data-i18n="footer.favorites">Mis favoritos</button>
-        <button type="button" data-action="open-account" data-i18n="footer.account">Mi cuenta</button>
+        <h3 data-i18n="footer.shop">Shop</h3>
+        <button type="button" data-action="switch-view" data-view="menu" data-i18n="footer.menu">Menu &amp; orders</button>
+        <button type="button" data-action="open-favorites" data-i18n="footer.favorites">My favorites</button>
+        <button type="button" data-action="open-account" data-i18n="footer.account">My account</button>
       </div>
 
       <div class="footer-col">
-        <h3 data-i18n="footer.info">Proyecto</h3>
-        <button type="button" data-action="switch-view" data-view="heritage" data-i18n="footer.heritage">Producto</button>
-        <button type="button" data-action="switch-view" data-view="craft" data-i18n="footer.craft">Ingredientes</button>
-        <button type="button" data-action="switch-view" data-view="team" data-i18n="footer.team">Nosotros</button>
+        <h3 data-i18n="footer.info">Project</h3>
+        <button type="button" data-action="switch-view" data-view="heritage" data-i18n="footer.heritage">Product</button>
+        <button type="button" data-action="switch-view" data-view="craft" data-i18n="footer.craft">Ingredients</button>
+        <button type="button" data-action="switch-view" data-view="team" data-i18n="footer.team">About us</button>
       </div>
 
       <div class="footer-col">
-        <h3 data-i18n="footer.contact">Contacto</h3>
-        <p><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="footer.location">Pedidos en línea</span></p>
+        <h3 data-i18n="footer.contact">Contact</h3>
+        <p><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="footer.location">Online orders</span></p>
         <p><i class="fa-brands fa-instagram" aria-hidden="true"></i> <span data-i18n="footer.instagram">@BERRYRUSHHORCHATA_</span></p>
         <p><i class="fa-regular fa-clock" aria-hidden="true"></i> <span data-i18n="footer.hoursValue">Order online and we confirm via Instagram</span></p>
         <p class="footer-payments"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="footer.payments">Cash on delivery · Bank Transfer · Card</span></p>
@@ -545,9 +545,9 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> BerryRush Horchata · <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+      <p>© <span id="year">2026</span> BerryRush Horchata · <span data-i18n="footer.rights">All rights reserved.</span></p>
       <p data-i18n="footer.academicDesc">Strawberry horchata · BerryRush Horchata · 2026.</p>
-      <p class="footer-local"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="footer.local">Datos guardados localmente en tu navegador.</span></p>
+      <p class="footer-local"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="footer.local">Data stored locally in your browser.</span></p>
     </div>
   </footer>
 
@@ -555,45 +555,45 @@
        MENÚ MÓVIL DESLIZABLE (Drawer overlay independiente)
        ====================================================================== -->
   <div class="overlay drawer-overlay" id="navDrawer" data-close="nav" aria-hidden="true">
-    <aside class="cart-drawer mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <aside class="cart-drawer mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <header class="drawer-head mobile-drawer-head">
         <div class="mobile-nav-brand">
           <img src="assets/img/berry-logo-160.webp" alt="BerryRush Horchata" width="34" height="34">
           <span>BerryRush Horchata</span>
         </div>
-        <button class="icon-btn ghost" type="button" data-action="close-nav" aria-label="Cerrar menú">
+        <button class="icon-btn ghost" type="button" data-action="close-nav" aria-label="Close menu">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
 
-      <nav class="mobile-drawer-links" aria-label="Navegación móvil">
+      <nav class="mobile-drawer-links" aria-label="Mobile navigation">
         <button class="nav-link active" type="button" data-action="switch-view" data-view="menu" data-nav-view="menu">
-          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menú</span>
+          <i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span data-i18n="nav.menu">Menu</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="heritage" data-nav-view="heritage">
-          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Producto</span>
+          <i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="nav.heritage">Product</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="craft" data-nav-view="craft">
-          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredientes</span>
+          <i class="fa-solid fa-flask-vial" aria-hidden="true"></i><span data-i18n="nav.craft">Ingredients</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="calculator" data-nav-view="calculator">
-          <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Eventos</span>
+          <i class="fa-solid fa-calculator" aria-hidden="true"></i><span data-i18n="nav.catering">Events</span>
         </button>
         <button class="nav-link" type="button" data-action="switch-view" data-view="team" data-nav-view="team">
-          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">Nosotros</span>
+          <i class="fa-solid fa-users" aria-hidden="true"></i><span data-i18n="nav.team">About us</span>
         </button>
         <button class="nav-link nav-link-account" type="button" data-action="open-account" data-nav-view="account">
-          <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">Mi cuenta</span>
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span data-i18n="nav.account">My account</span>
         </button>
       </nav>
 
       <div class="mobile-drawer-footer">
         <div class="drawer-footer-actions">
           <button class="btn btn-secondary btn-sm" type="button" data-action="open-favorites">
-            <i class="fa-solid fa-heart" aria-hidden="true"></i> <span data-i18n="nav.favorites">Favoritos</span>
+            <i class="fa-solid fa-heart" aria-hidden="true"></i> <span data-i18n="nav.favorites">Favorites</span>
           </button>
           <button class="btn btn-primary btn-sm" type="button" data-action="open-cart">
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="nav.cart">Mi pedido</span>
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="nav.cart">My order</span>
           </button>
         </div>
         <p class="drawer-tagline" data-i18n="brand.tagline">Strawberry Horchata</p>
@@ -608,10 +608,10 @@
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
       <header class="drawer-head">
         <div>
-          <h2 id="cartTitle"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="cart.title">Tu pedido</span></h2>
+          <h2 id="cartTitle"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="cart.title">Your order</span></h2>
           <span class="drawer-count" id="cartItemCount"></span>
         </div>
-        <button class="icon-btn ghost" type="button" data-action="close-cart" aria-label="Cerrar carrito" data-i18n-aria="cart.close">
+        <button class="icon-btn ghost" type="button" data-action="close-cart" aria-label="Close cart" data-i18n-aria="cart.close">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
@@ -620,36 +620,36 @@
 
       <div class="cart-footer" id="cartFooter" hidden>
         <div class="field-group">
-          <label class="field-label" for="cartDelivery" data-i18n="cart.deliveryLabel">Lugar de entrega</label>
+          <label class="field-label" for="cartDelivery" data-i18n="cart.deliveryLabel">Delivery location</label>
           <select id="cartDelivery" class="input">
-            <option value="unah" data-i18n="delivery.unah">Recoger en tienda</option>
-            <option value="center" data-i18n="delivery.center">Entrega en zona céntrica</option>
-            <option value="express" data-i18n="delivery.express">Entrega a domicilio</option>
+            <option value="unah" data-i18n="delivery.unah">Store pickup</option>
+            <option value="center" data-i18n="delivery.center">Downtown delivery</option>
+            <option value="express" data-i18n="delivery.express">Home delivery</option>
           </select>
         </div>
 
         <div class="coupon-row">
-          <label class="sr-only" for="couponInput" data-i18n="cart.couponLabel">Cupón de descuento</label>
-          <input type="text" id="couponInput" class="input" data-i18n-placeholder="cart.couponPlaceholder" placeholder="Cupón (ej. BERRY10)" autocomplete="off">
-          <button class="btn btn-secondary" type="button" data-action="apply-coupon" data-i18n="cart.apply">Aplicar</button>
+          <label class="sr-only" for="couponInput" data-i18n="cart.couponLabel">Discount coupon</label>
+          <input type="text" id="couponInput" class="input" data-i18n-placeholder="cart.couponPlaceholder" placeholder="Coupon (e.g. BERRY10)" autocomplete="off">
+          <button class="btn btn-secondary" type="button" data-action="apply-coupon" data-i18n="cart.apply">Apply</button>
         </div>
         <div class="coupon-feedback" id="couponFeedback" hidden>
           <span id="couponFeedbackText"></span>
-          <button type="button" data-action="remove-coupon" aria-label="Quitar cupón" data-i18n-aria="cart.couponRemove"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <button type="button" data-action="remove-coupon" aria-label="Remove coupon" data-i18n-aria="cart.couponRemove"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
 
         <div class="summary-lines">
           <div class="summary-line"><span data-i18n="cart.subtotal">Subtotal</span><strong id="cartSubtotal">L 0.00</strong></div>
-          <div class="summary-line discount" id="cartDiscountLine" hidden><span data-i18n="cart.discount">Descuento</span><strong id="cartDiscount">− L 0.00</strong></div>
-          <div class="summary-line"><span data-i18n="cart.delivery">Entrega</span><strong id="cartDeliveryFee">Gratis</strong></div>
-          <div class="summary-line total"><span data-i18n="cart.total">Total a pagar</span><strong id="cartTotal">L 0.00</strong></div>
+          <div class="summary-line discount" id="cartDiscountLine" hidden><span data-i18n="cart.discount">Discount</span><strong id="cartDiscount">− L 0.00</strong></div>
+          <div class="summary-line"><span data-i18n="cart.delivery">Delivery</span><strong id="cartDeliveryFee">Free</strong></div>
+          <div class="summary-line total"><span data-i18n="cart.total">Total to pay</span><strong id="cartTotal">L 0.00</strong></div>
         </div>
 
         <button class="btn btn-primary btn-block btn-lg" type="button" data-action="checkout" id="cartCheckout">
-          <i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="cart.checkout">Finalizar compra</span>
+          <i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="cart.checkout">Checkout</span>
         </button>
-        <p class="cart-note" id="cartLoginNote" data-i18n="cart.loginNote">Inicia sesión para completar tu compra. Tu pedido se guarda en este dispositivo.</p>
-        <p class="cart-secure"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="cart.secure">Compra local y segura · Tus datos se guardan solo en este dispositivo</span></p>
+        <p class="cart-note" id="cartLoginNote" data-i18n="cart.loginNote">Sign in to complete your purchase. Your order is saved on this device.</p>
+        <p class="cart-secure"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="cart.secure">Local, secure checkout · Your data stays on this device</span></p>
       </div>
     </aside>
   </div>
@@ -661,17 +661,17 @@
     <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
       <header class="modal-head">
         <div>
-          <h2 id="authTitle" data-i18n="auth.loginTitle">Bienvenido de nuevo</h2>
-          <p id="authSub" data-i18n="auth.loginSub">Inicia sesión para completar tu compra y ver tus pedidos.</p>
+          <h2 id="authTitle" data-i18n="auth.loginTitle">Welcome back</h2>
+          <p id="authSub" data-i18n="auth.loginSub">Sign in to complete your purchase and view your orders.</p>
         </div>
-        <button class="icon-btn ghost" type="button" data-action="close-auth" aria-label="Cerrar" data-i18n-aria="auth.close">
+        <button class="icon-btn ghost" type="button" data-action="close-auth" aria-label="Close" data-i18n-aria="auth.close">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </header>
 
-      <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
-        <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-action="auth-tab" data-mode="login" data-i18n="auth.loginBtn">Iniciar sesión</button>
-        <button class="auth-tab" type="button" role="tab" aria-selected="false" data-action="auth-tab" data-mode="register" data-i18n="auth.registerBtn">Crear cuenta</button>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-action="auth-tab" data-mode="login" data-i18n="auth.loginBtn">Sign in</button>
+        <button class="auth-tab" type="button" role="tab" aria-selected="false" data-action="auth-tab" data-mode="register" data-i18n="auth.registerBtn">Create account</button>
       </div>
 
       <div class="modal-body auth-body">
@@ -680,23 +680,23 @@
           <div class="form-alert" id="loginAlert" role="alert" hidden></div>
 
           <div class="field-group">
-            <label class="field-label" for="loginEmail" data-i18n="auth.email">Correo electrónico</label>
-            <input class="input" type="email" id="loginEmail" name="email" autocomplete="email" data-i18n-placeholder="auth.emailPh" placeholder="Ej. ana@correo.com" required>
+            <label class="field-label" for="loginEmail" data-i18n="auth.email">Email address</label>
+            <input class="input" type="email" id="loginEmail" name="email" autocomplete="email" data-i18n-placeholder="auth.emailPh" placeholder="E.g. ana@email.com" required>
             <p class="field-error" id="loginEmailError" hidden></p>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="loginPassword" data-i18n="auth.password">Contraseña</label>
+            <label class="field-label" for="loginPassword" data-i18n="auth.password">Password</label>
             <div class="password-wrap">
-              <input class="input" type="password" id="loginPassword" name="password" autocomplete="current-password" data-i18n-placeholder="auth.passwordPh" placeholder="Mínimo 8 caracteres" required>
-              <button class="password-toggle" type="button" data-action="toggle-password" data-target="loginPassword" aria-label="Mostrar contraseña" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+              <input class="input" type="password" id="loginPassword" name="password" autocomplete="current-password" data-i18n-placeholder="auth.passwordPh" placeholder="At least 8 characters" required>
+              <button class="password-toggle" type="button" data-action="toggle-password" data-target="loginPassword" aria-label="Show password" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
             </div>
             <p class="field-error" id="loginPasswordError" hidden></p>
           </div>
 
           <label class="check-line">
             <input type="checkbox" id="loginRemember" checked>
-            <span data-i18n="auth.remember">Mantener mi sesión iniciada</span>
+            <span data-i18n="auth.remember">Keep me signed in</span>
           </label>
 
           <div class="demo-login">
@@ -705,11 +705,11 @@
           </div>
 
           <button class="btn btn-primary btn-block btn-lg" type="submit" id="loginSubmit">
-            <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i><span data-i18n="auth.loginBtn">Iniciar sesión</span>
+            <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i><span data-i18n="auth.loginBtn">Sign in</span>
           </button>
 
 
-          <button class="link-btn center" type="button" data-action="auth-tab" data-mode="register" data-i18n="auth.switchRegister">¿No tienes cuenta? Regístrate</button>
+          <button class="link-btn center" type="button" data-action="auth-tab" data-mode="register" data-i18n="auth.switchRegister">Don't have an account? Sign up</button>
         </form>
 
         <!-- Registro -->
@@ -717,38 +717,38 @@
           <div class="form-alert" id="registerAlert" role="alert" hidden></div>
 
           <div class="field-group">
-            <label class="field-label" for="registerName" data-i18n="auth.name">Nombre completo</label>
-            <input class="input" type="text" id="registerName" name="name" autocomplete="name" data-i18n-placeholder="auth.namePh" placeholder="Ej. Ana Reyes" required>
+            <label class="field-label" for="registerName" data-i18n="auth.name">Full name</label>
+            <input class="input" type="text" id="registerName" name="name" autocomplete="name" data-i18n-placeholder="auth.namePh" placeholder="E.g. Ana Reyes" required>
             <p class="field-error" id="registerNameError" hidden></p>
           </div>
 
           <div class="field-grid">
             <div class="field-group">
-              <label class="field-label" for="registerEmail" data-i18n="auth.email">Correo electrónico</label>
-              <input class="input" type="email" id="registerEmail" name="email" autocomplete="email" data-i18n-placeholder="auth.emailPh" placeholder="Ej. ana@correo.com" required>
+              <label class="field-label" for="registerEmail" data-i18n="auth.email">Email address</label>
+              <input class="input" type="email" id="registerEmail" name="email" autocomplete="email" data-i18n-placeholder="auth.emailPh" placeholder="E.g. ana@email.com" required>
               <p class="field-error" id="registerEmailError" hidden></p>
             </div>
             <div class="field-group">
-              <label class="field-label" for="registerPhone" data-i18n="auth.phone">Teléfono / WhatsApp</label>
-              <input class="input" type="tel" id="registerPhone" name="phone" autocomplete="tel" data-i18n-placeholder="auth.phonePh" placeholder="Ej. 9876-5432" required>
+              <label class="field-label" for="registerPhone" data-i18n="auth.phone">Phone / WhatsApp</label>
+              <input class="input" type="tel" id="registerPhone" name="phone" autocomplete="tel" data-i18n-placeholder="auth.phonePh" placeholder="E.g. 9876-5432" required>
               <p class="field-error" id="registerPhoneError" hidden></p>
             </div>
           </div>
 
           <div class="field-grid">
             <div class="field-group">
-              <label class="field-label" for="registerPassword" data-i18n="auth.password">Contraseña</label>
+              <label class="field-label" for="registerPassword" data-i18n="auth.password">Password</label>
               <div class="password-wrap">
-                <input class="input" type="password" id="registerPassword" name="password" autocomplete="new-password" data-i18n-placeholder="auth.passwordPh" placeholder="Mínimo 8 caracteres" required>
-                <button class="password-toggle" type="button" data-action="toggle-password" data-target="registerPassword" aria-label="Mostrar contraseña" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                <input class="input" type="password" id="registerPassword" name="password" autocomplete="new-password" data-i18n-placeholder="auth.passwordPh" placeholder="At least 8 characters" required>
+                <button class="password-toggle" type="button" data-action="toggle-password" data-target="registerPassword" aria-label="Show password" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
               </div>
               <p class="field-error" id="registerPasswordError" hidden></p>
             </div>
             <div class="field-group">
-              <label class="field-label" for="registerConfirm" data-i18n="auth.confirm">Confirmar contraseña</label>
+              <label class="field-label" for="registerConfirm" data-i18n="auth.confirm">Confirm password</label>
               <div class="password-wrap">
-                <input class="input" type="password" id="registerConfirm" name="confirm" autocomplete="new-password" data-i18n-placeholder="auth.confirmPh" placeholder="Repite tu contraseña" required>
-                <button class="password-toggle" type="button" data-action="toggle-password" data-target="registerConfirm" aria-label="Mostrar contraseña" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                <input class="input" type="password" id="registerConfirm" name="confirm" autocomplete="new-password" data-i18n-placeholder="auth.confirmPh" placeholder="Repeat your password" required>
+                <button class="password-toggle" type="button" data-action="toggle-password" data-target="registerConfirm" aria-label="Show password" data-i18n-aria="auth.showPassword"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
               </div>
               <p class="field-error" id="registerConfirmError" hidden></p>
             </div>
@@ -756,18 +756,18 @@
 
           <label class="check-line">
             <input type="checkbox" id="registerTerms">
-            <span data-i18n="auth.terms">Acepto los términos y el uso local de mis datos en este dispositivo.</span>
+            <span data-i18n="auth.terms">I accept the terms and the local use of my data on this device.</span>
           </label>
           <p class="field-error" id="registerTermsError" hidden></p>
 
           <button class="btn btn-primary btn-block btn-lg" type="submit" id="registerSubmit">
-            <i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="auth.registerBtn">Crear cuenta</span>
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="auth.registerBtn">Create account</span>
           </button>
 
-          <button class="link-btn center" type="button" data-action="auth-tab" data-mode="login" data-i18n="auth.switchLogin">¿Ya tienes cuenta? Inicia sesión</button>
+          <button class="link-btn center" type="button" data-action="auth-tab" data-mode="login" data-i18n="auth.switchLogin">Already have an account? Sign in</button>
         </form>
 
-        <p class="auth-local-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="auth.localNote">Guarda todo en este navegador. No uses contraseñas reales.</span></p>
+        <p class="auth-local-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="auth.localNote">Your account details and orders are securely preserved on your device.</span></p>
       </div>
     </div>
   </div>
@@ -788,10 +788,10 @@
     <div class="modal favorites-modal" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
       <header class="modal-head">
         <div>
-          <h2 id="favoritesTitle" data-i18n="favorites.title">Tus favoritos</h2>
-          <p data-i18n="favorites.subtitle">Los productos que marcaste con el corazón.</p>
+          <h2 id="favoritesTitle" data-i18n="favorites.title">Your favorites</h2>
+          <p data-i18n="favorites.subtitle">The products you marked with a heart.</p>
         </div>
-        <button class="icon-btn ghost" type="button" data-action="close-favorites" aria-label="Cerrar favoritos" data-i18n-aria="favorites.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="icon-btn ghost" type="button" data-action="close-favorites" aria-label="Close favorites" data-i18n-aria="favorites.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
       <div class="modal-body" id="favoritesList"></div>
     </div>
@@ -803,38 +803,38 @@
   <div class="overlay modal-overlay" id="checkoutModal" data-close="checkout">
     <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
       <header class="modal-head">
-        <h2 id="checkoutTitle" data-i18n="checkout.title">Finalizar compra</h2>
-        <button class="icon-btn ghost" type="button" data-action="close-checkout" aria-label="Cerrar checkout" data-i18n-aria="checkout.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <h2 id="checkoutTitle" data-i18n="checkout.title">Checkout</h2>
+        <button class="icon-btn ghost" type="button" data-action="close-checkout" aria-label="Close checkout" data-i18n-aria="checkout.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
 
       <div class="checkout-layout">
         <div class="checkout-main">
           <ol class="checkout-steps" id="checkoutSteps">
-            <li class="active" data-step="1"><span>1</span><em data-i18n="checkout.step1">Datos</em></li>
-            <li data-step="2"><span>2</span><em data-i18n="checkout.step2">Entrega</em></li>
-            <li data-step="3"><span>3</span><em data-i18n="checkout.step3">Pago</em></li>
+            <li class="active" data-step="1"><span>1</span><em data-i18n="checkout.step1">Details</em></li>
+            <li data-step="2"><span>2</span><em data-i18n="checkout.step2">Delivery</em></li>
+            <li data-step="3"><span>3</span><em data-i18n="checkout.step3">Payment</em></li>
           </ol>
 
           <form id="checkoutForm" novalidate>
             <!-- Paso 1 -->
             <section class="checkout-step-panel active" data-checkout-step="1">
-              <h3 data-i18n="checkout.dataTitle">Tus datos de contacto</h3>
-              <p class="step-sub" data-i18n="checkout.dataSub">Usaremos esta información para coordinar la entrega.</p>
+              <h3 data-i18n="checkout.dataTitle">Your contact details</h3>
+              <p class="step-sub" data-i18n="checkout.dataSub">We will use this information to coordinate delivery.</p>
 
               <div class="field-group">
-                <label class="field-label" for="chkName" data-i18n="checkout.name">Nombre completo</label>
-                <input class="input" type="text" id="chkName" autocomplete="name" data-i18n-placeholder="checkout.namePh" placeholder="Ej. Ana Reyes">
+                <label class="field-label" for="chkName" data-i18n="checkout.name">Full name</label>
+                <input class="input" type="text" id="chkName" autocomplete="name" data-i18n-placeholder="checkout.namePh" placeholder="E.g. Ana Reyes">
                 <p class="field-error" id="chkNameError" hidden></p>
               </div>
               <div class="field-grid">
                 <div class="field-group">
-                  <label class="field-label" for="chkPhone" data-i18n="checkout.phone">Teléfono / WhatsApp</label>
-                  <input class="input" type="tel" id="chkPhone" autocomplete="tel" data-i18n-placeholder="checkout.phonePh" placeholder="Ej. 9876-5432">
+                  <label class="field-label" for="chkPhone" data-i18n="checkout.phone">Phone / WhatsApp</label>
+                  <input class="input" type="tel" id="chkPhone" autocomplete="tel" data-i18n-placeholder="checkout.phonePh" placeholder="E.g. 9876-5432">
                   <p class="field-error" id="chkPhoneError" hidden></p>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="chkEmail" data-i18n="checkout.email">Correo electrónico</label>
-                  <input class="input" type="email" id="chkEmail" autocomplete="email" data-i18n-placeholder="checkout.emailPh" placeholder="Ej. ana@correo.com">
+                  <label class="field-label" for="chkEmail" data-i18n="checkout.email">Email address</label>
+                  <input class="input" type="email" id="chkEmail" autocomplete="email" data-i18n-placeholder="checkout.emailPh" placeholder="E.g. ana@email.com">
                   <p class="field-error" id="chkEmailError" hidden></p>
                 </div>
               </div>
@@ -842,69 +842,69 @@
 
             <!-- Paso 2 -->
             <section class="checkout-step-panel" data-checkout-step="2">
-              <h3 data-i18n="checkout.deliveryTitle">¿Dónde te entregamos?</h3>
-              <p class="step-sub" data-i18n="checkout.deliverySub">Elige el punto y el horario que mejor te funcione.</p>
+              <h3 data-i18n="checkout.deliveryTitle">Where should we deliver?</h3>
+              <p class="step-sub" data-i18n="checkout.deliverySub">Choose the point and time that works best for you.</p>
 
               <div class="option-list" id="deliveryOptions">
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="unah" checked>
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.unah">Recoger en tienda</strong><small data-i18n="delivery.unahDesc">Recoge tu pedido en el punto de venta.</small></span>
-                  <span class="option-price"><em data-i18n="delivery.unahEta">15–25 min</em><strong data-i18n="delivery.free">Gratis</strong></span>
+                  <span class="option-body"><strong data-i18n="delivery.unah">Store pickup</strong><small data-i18n="delivery.unahDesc">Pick up your order at the point of sale.</small></span>
+                  <span class="option-price"><em data-i18n="delivery.unahEta">15–25 min</em><strong data-i18n="delivery.free">Free</strong></span>
                 </label>
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="center">
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.center">Entrega en zona céntrica</strong><small data-i18n="delivery.centerDesc">Entrega en el centro de tu ciudad.</small></span>
+                  <span class="option-body"><strong data-i18n="delivery.center">Downtown delivery</strong><small data-i18n="delivery.centerDesc">Delivery to the city center.</small></span>
                   <span class="option-price"><em data-i18n="delivery.centerEta">25–40 min</em><strong>+ L 15.00</strong></span>
                 </label>
                 <label class="option-card">
                   <input type="radio" name="deliveryOption" value="express">
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="delivery.express">Entrega a domicilio</strong><small data-i18n="delivery.expressDesc">Entrega directa a tu casa.</small></span>
+                  <span class="option-body"><strong data-i18n="delivery.express">Home delivery</strong><small data-i18n="delivery.expressDesc">Delivered straight to your door.</small></span>
                   <span class="option-price"><em data-i18n="delivery.expressEta">35–50 min</em><strong>+ L 30.00</strong></span>
                 </label>
               </div>
 
               <div class="field-group" id="addressGroup" hidden>
-                <label class="field-label" for="chkAddress" data-i18n="delivery.addressLabel">Dirección de entrega</label>
-                <input class="input" type="text" id="chkAddress" autocomplete="street-address" data-i18n-placeholder="delivery.addressPlaceholder" placeholder="Colonia, calle, número de casa y referencia">
+                <label class="field-label" for="chkAddress" data-i18n="delivery.addressLabel">Delivery address</label>
+                <input class="input" type="text" id="chkAddress" autocomplete="street-address" data-i18n-placeholder="delivery.addressPlaceholder" placeholder="Neighborhood, street, house number, and reference">
                 <p class="field-error" id="chkAddressError" hidden></p>
               </div>
 
               <div class="field-grid">
                 <div class="field-group">
-                  <label class="field-label" for="chkSchedule" data-i18n="delivery.scheduleLabel">Horario de entrega</label>
+                  <label class="field-label" for="chkSchedule" data-i18n="delivery.scheduleLabel">Delivery time</label>
                   <select class="input" id="chkSchedule">
-                    <option value="1" data-i18n="delivery.schedule1">Hoy, 4:00–6:00 p. m.</option>
-                    <option value="2" data-i18n="delivery.schedule2">Hoy, 6:00–8:00 p. m.</option>
-                    <option value="3" data-i18n="delivery.schedule3">Mañana, 9:00–11:00 a. m.</option>
+                    <option value="1" data-i18n="delivery.schedule1">Today, 4:00–6:00 p.m.</option>
+                    <option value="2" data-i18n="delivery.schedule2">Today, 6:00–8:00 p.m.</option>
+                    <option value="3" data-i18n="delivery.schedule3">Tomorrow, 9:00–11:00 a.m.</option>
                   </select>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="chkNotes"><span data-i18n="delivery.notesLabel">Indicaciones adicionales</span> <span class="optional" data-i18n="common.optional">Opcional</span></label>
-                  <input class="input" type="text" id="chkNotes" data-i18n-placeholder="delivery.notesPlaceholder" placeholder="Edificio, aula, color de casa o referencia">
+                  <label class="field-label" for="chkNotes"><span data-i18n="delivery.notesLabel">Additional instructions</span> <span class="optional" data-i18n="common.optional">Optional</span></label>
+                  <input class="input" type="text" id="chkNotes" data-i18n-placeholder="delivery.notesPlaceholder" placeholder="Building, classroom, house color, or reference">
                 </div>
               </div>
             </section>
 
             <!-- Paso 3 -->
             <section class="checkout-step-panel" data-checkout-step="3">
-              <h3 data-i18n="checkout.paymentTitle">Método de pago</h3>
-              <p class="step-sub" data-i18n="checkout.paymentSub">El pago se coordina al entregar el pedido.</p>
+              <h3 data-i18n="checkout.paymentTitle">Payment method</h3>
+              <p class="step-sub" data-i18n="checkout.paymentSub">Payment is coordinated when your order is delivered.</p>
 
               <div class="option-list" id="paymentOptions">
                 <label class="option-card compact">
                   <input type="radio" name="paymentOption" value="cash" checked>
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
                   <span class="option-icon"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="checkout.cash">Efectivo contra entrega</strong><small data-i18n="checkout.cashDesc">Paga en lempiras al recibir tu pedido.</small></span>
+                  <span class="option-body"><strong data-i18n="checkout.cash">Cash on delivery</strong><small data-i18n="checkout.cashDesc">Pay in lempiras when you receive your order.</small></span>
                 </label>
                 <label class="option-card compact">
                   <input type="radio" name="paymentOption" value="transfer">
                   <span class="option-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
                   <span class="option-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
-                  <span class="option-body"><strong data-i18n="checkout.transfer">Transferencia bancaria</strong><small data-i18n="checkout.transferDesc">Te compartimos los datos por WhatsApp al confirmar.</small></span>
+                  <span class="option-body"><strong data-i18n="checkout.transfer">Bank transfer</strong><small data-i18n="checkout.transferDesc">We will share the account details via WhatsApp after confirmation.</small></span>
                 </label>
                 <label class="option-card compact">
                   <input type="radio" name="paymentOption" value="card">
@@ -937,25 +937,25 @@
                     <p class="field-error" id="cardCvvError" hidden></p>
                   </div>
                 </div>
-                <p class="demo-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="checkout.demoNote">Encrypted payment confirmation for your order voucher.</span></p>
+                <p class="demo-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <span data-i18n="checkout.demoNote">Card data is not stored. Only the last 4 digits are kept in the local receipt.</span></p>
               </div>
 
               <label class="check-line terms-line">
                 <input type="checkbox" id="chkTerms">
-                <span data-i18n="checkout.terms">Acepto que este pedido se registre localmente y que el equipo me contacte para coordinar la entrega.</span>
+                <span data-i18n="checkout.terms">I agree that this order will be stored locally and that the team may contact me to coordinate delivery.</span>
               </label>
               <p class="field-error" id="chkTermsError" hidden></p>
             </section>
 
             <div class="checkout-actions">
               <button class="btn btn-secondary" type="button" data-action="checkout-back" id="checkoutBack" hidden>
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-i18n="checkout.back">Atrás</span>
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span data-i18n="checkout.back">Back</span>
               </button>
               <button class="btn btn-primary" type="button" data-action="checkout-next" id="checkoutNext">
-                <span data-i18n="checkout.next">Continuar</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <span data-i18n="checkout.next">Continue</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
               <button class="btn btn-primary btn-lg" type="submit" id="checkoutConfirm" hidden>
-                <i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="checkout.confirm">Confirmar pedido</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="checkout.confirm">Confirm order</span>
               </button>
             </div>
           </form>
@@ -963,28 +963,28 @@
           <!-- Confirmación -->
           <div class="checkout-success" id="checkoutSuccess" hidden>
             <span class="success-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-            <h3 data-i18n="checkout.successTitle">¡Gracias por tu compra!</h3>
-            <p data-i18n="checkout.successDesc">Tu pedido quedó registrado en este dispositivo. El equipo de BerryRush Horchata lo revisará y te contactará para coordinar la entrega.</p>
+            <h3 data-i18n="checkout.successTitle">Thank you for your purchase!</h3>
+            <p data-i18n="checkout.successDesc">Your order has been saved on this device. The BerryRush Horchata team will review it and contact you to coordinate delivery.</p>
             <div class="success-meta">
-              <div><span data-i18n="checkout.orderRef">Referencia</span><strong id="successOrderId">—</strong></div>
-              <div><span data-i18n="checkout.successEta">Entrega estimada</span><strong id="successEta">—</strong></div>
+              <div><span data-i18n="checkout.orderRef">Reference</span><strong id="successOrderId">—</strong></div>
+              <div><span data-i18n="checkout.successEta">Estimated delivery</span><strong id="successEta">—</strong></div>
             </div>
             <div class="success-actions">
-              <button class="btn btn-primary" type="button" data-action="success-ticket"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span data-i18n="checkout.viewTicket">Ver comprobante</span></button>
-              <button class="btn btn-secondary" type="button" data-action="success-continue"><span data-i18n="checkout.keepShopping">Seguir comprando</span></button>
-              <button class="btn btn-whatsapp" type="button" data-action="success-whatsapp" id="successWhatsapp" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="checkout.whatsapp">Enviar por WhatsApp</span></button>
+              <button class="btn btn-primary" type="button" data-action="success-ticket"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span data-i18n="checkout.viewTicket">View receipt</span></button>
+              <button class="btn btn-secondary" type="button" data-action="success-continue"><span data-i18n="checkout.keepShopping">Keep shopping</span></button>
+              <button class="btn btn-whatsapp" type="button" data-action="success-whatsapp" id="successWhatsapp" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="checkout.whatsapp">Send via WhatsApp</span></button>
             </div>
           </div>
         </div>
 
-        <aside class="checkout-summary" aria-label="Resumen del pedido">
-          <h3 data-i18n="checkout.summary">Resumen del pedido</h3>
+        <aside class="checkout-summary" aria-label="Order summary">
+          <h3 data-i18n="checkout.summary">Order summary</h3>
           <div id="checkoutSummaryItems" class="summary-items"></div>
           <div class="summary-lines">
             <div class="summary-line"><span data-i18n="cart.subtotal">Subtotal</span><strong id="checkoutSubtotal">L 0.00</strong></div>
-            <div class="summary-line discount" id="checkoutDiscountLine" hidden><span data-i18n="cart.discount">Descuento</span><strong id="checkoutDiscount">− L 0.00</strong></div>
-            <div class="summary-line"><span data-i18n="cart.delivery">Entrega</span><strong id="checkoutDeliveryFee">Gratis</strong></div>
-            <div class="summary-line total"><span data-i18n="cart.total">Total a pagar</span><strong id="checkoutTotal">L 0.00</strong></div>
+            <div class="summary-line discount" id="checkoutDiscountLine" hidden><span data-i18n="cart.discount">Discount</span><strong id="checkoutDiscount">− L 0.00</strong></div>
+            <div class="summary-line"><span data-i18n="cart.delivery">Delivery</span><strong id="checkoutDeliveryFee">Free</strong></div>
+            <div class="summary-line total"><span data-i18n="cart.total">Total to pay</span><strong id="checkoutTotal">L 0.00</strong></div>
           </div>
         </aside>
       </div>
@@ -997,16 +997,16 @@
   <div class="overlay modal-overlay" id="ticketModal" data-close="ticket">
     <div class="modal ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
       <header class="modal-head print-hide">
-        <h2 id="ticketTitle" data-i18n="ticket.title">Comprobante de pedido</h2>
-        <button class="icon-btn ghost" type="button" data-action="close-ticket" aria-label="Cerrar" data-i18n-aria="ticket.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <h2 id="ticketTitle" data-i18n="ticket.title">Order receipt</h2>
+        <button class="icon-btn ghost" type="button" data-action="close-ticket" aria-label="Close" data-i18n-aria="ticket.close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
       <div class="modal-body ticket-body">
         <div id="ticketContent" class="ticket-paper"></div>
       </div>
       <footer class="modal-foot print-hide">
-        <button class="btn btn-whatsapp" type="button" data-action="ticket-whatsapp" id="ticketWhatsapp" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="ticket.whatsapp">Enviar por WhatsApp</span></button>
-        <button class="btn btn-secondary" type="button" data-action="print-ticket"><i class="fa-solid fa-print" aria-hidden="true"></i><span data-i18n="ticket.print">Imprimir</span></button>
-        <button class="btn btn-primary" type="button" data-action="close-ticket"><span data-i18n="ticket.close">Cerrar</span></button>
+        <button class="btn btn-whatsapp" type="button" data-action="ticket-whatsapp" id="ticketWhatsapp" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-i18n="ticket.whatsapp">Send via WhatsApp</span></button>
+        <button class="btn btn-secondary" type="button" data-action="print-ticket"><i class="fa-solid fa-print" aria-hidden="true"></i><span data-i18n="ticket.print">Print</span></button>
+        <button class="btn btn-primary" type="button" data-action="close-ticket"><span data-i18n="ticket.close">Close</span></button>
       </footer>
     </div>
   </div>
@@ -1017,11 +1017,11 @@
   <div class="overlay modal-overlay" id="lightboxModal" data-close="lightbox">
     <div class="modal lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
       <header class="modal-head">
-        <h2 id="lightboxTitle">Fotografía</h2>
-        <button class="icon-btn ghost" type="button" data-action="close-lightbox" aria-label="Cerrar imagen ampliada" data-i18n-aria="common.lightboxClose"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <h2 id="lightboxTitle">Photograph</h2>
+        <button class="icon-btn ghost" type="button" data-action="close-lightbox" aria-label="Close expanded image" data-i18n-aria="common.lightboxClose"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
       <div class="modal-body lightbox-body">
-        <img id="lightboxImg" src="" alt="Fotografía ampliada">
+        <img id="lightboxImg" src="" alt="Expanded photograph">
         <p id="lightboxDesc"></p>
       </div>
     </div>
@@ -1030,7 +1030,7 @@
   <!-- Notificaciones -->
   <div class="toast-shelf" id="toastShelf" aria-live="polite" aria-atomic="false"></div>
 
-  <script src="js/i18n.js?v=6"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/i18n.js?v=7"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

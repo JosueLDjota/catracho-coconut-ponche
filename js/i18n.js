@@ -511,7 +511,8 @@ const translations = {
     "common.loading": "Cargando…",
     "common.optional": "Opcional",
     "common.required": "Obligatorio",
-    "common.lightboxClose": "Cerrar imagen ampliada"
+    "common.lightboxClose": "Cerrar imagen ampliada",
+    "common.skipLink": "Saltar al contenido principal"
   },
 
   en: {
@@ -1020,11 +1021,12 @@ const translations = {
     "common.loading": "Loading…",
     "common.optional": "Optional",
     "common.required": "Required",
-    "common.lightboxClose": "Close expanded image"
+    "common.lightboxClose": "Close expanded image",
+    "common.skipLink": "Skip to main content"
   }
 };
 
-let currentLang = localStorage.getItem("berryrush_store_lang") || "en";
+let currentLang = localStorage.getItem("berryrush_store_lang_v2") || "en";
 if (!translations[currentLang]) currentLang = "en";
 
 /**
@@ -1083,7 +1085,7 @@ function setLanguage(lang) {
   if (!translations[lang]) return;
   currentLang = lang;
   try {
-    localStorage.setItem("berryrush_store_lang", lang);
+    localStorage.setItem("berryrush_store_lang_v2", lang);
   } catch (error) {
     /* El almacenamiento puede estar bloqueado; la interfaz sigue funcionando. */
   }
